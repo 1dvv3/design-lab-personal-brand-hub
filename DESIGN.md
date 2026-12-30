@@ -1,62 +1,100 @@
 ---
-name: June Hartley, personal brand hub
-description: One person, two worlds. A split-half hero (warm stories, cold systems) with one wordmark across the seam; five personas re-skin the same content through theme tokens. Accent job: primary action, focus ring, share links, and the seam. Display signature: Jost 400 uppercase, wide, never bold in the default skin.
+name: June Hartley, personal brand hub (v2)
+description: One person, one poster sheet, two inks. A single diptych divided by a sliding seam — warm ink for the stories, cold ink for the systems. No personas, no switcher, no alternate skin. Accent (burnt sienna) jobs only: seam handle, focus ring, selection, one primary action per panel.
 colors:
-  canvas: "#f4efe6"
-  surface: "#ece4d6"
-  ink: "#2b2118"
-  muted: "#5d4f40"
+  warm-field: "#e7cfac"
+  warm-ink: "#38220f"
+  warm-sat: "#c46a35"
+  warm-muted: "#7a4a22"
+  cold-field: "#c7d6e2"
+  cold-ink: "#1d3040"
+  cold-sat: "#5e84a3"
+  cold-muted: "#3d5a73"
+  warm-deep: "#2c3a2e"
+  cold-deep: "#22332c"
+  paper-ink: "#f0ead8"
+  slip: "#f6f1e2"
   accent: "#9a4a1f"
-  on-accent: "#fff8ef"
-  warm: "#dec8b4"
-  warm-ink: "#3d2320"
-  cold: "#d8e0ea"
-  cold-ink: "#24313d"
-  deep: "#24332c"
-  line: "rgba(43,33,24,.16)"
+  cross-warm: "#7c3512"
 typography:
-  display: {fontFamily: "Jost, sans-serif", fontSize: "clamp(3rem, 11vw, 10rem)", fontWeight: 400, lineHeight: 0.92, letterSpacing: "0.02em"}
-  section: {fontFamily: "Jost, sans-serif", fontSize: "clamp(2rem, 4.5vw, 3.4rem)", fontWeight: 400, lineHeight: 1.02, letterSpacing: "-0.01em"}
-  body: {fontFamily: "Jost, sans-serif", fontSize: "1.0625rem", fontWeight: 400, lineHeight: 1.55}
-  label: {fontFamily: "IBM Plex Mono, monospace", fontSize: "0.75rem", fontWeight: 500, letterSpacing: "0.12em"}
-  serif-accent: {fontFamily: "Newsreader, serif", fontStyle: "italic", fontWeight: 400}
-rounded: {media: "0px", control: "999px", panel: "4px"}
-spacing: [4, 8, 12, 16, 24, 32, 48, 64, 96]
-components:
-  button-primary: {backgroundColor: "{colors.accent}", textColor: "{colors.on-accent}", rounded: "{rounded.control}"}
-  section: {backgroundColor: "{colors.canvas}", textColor: "{colors.ink}"}
+  cold-voice: {fontFamily: "Archivo (variable wdth/wght)", note: "systems — wordmark and cold chapter lines expanded 125%, uppercase for the name; body/facts/prices regular, tabular numerals for money"}
+  warm-voice: {fontFamily: "Newsreader (variable opsz)", note: "stories — essay titles, deks, ledes, cross-ink result sentences; italic is a whole-sentence voice, never an accent word"}
+rounded: {media: "0px", handle: "50% ellipse", control: "0px"}
 ---
 
-# Design
+# Design — v2, one poster
 
 ## Overview
-Experience mode. The artifact is a person. One signature moment: the split-half hero borrowed as technique from ever-live-here (playbook 4.4). The same authored SVG scene sits in a warm half and a cold half, one wordmark is duplicated and offset by minus 50vw so it reads as a single line across the seam, and each half inks its copy of the word in its own colour. Ellipse clip-path reveals the scene panels over 1.6s. Below the hero, chapters cross-fade the page shell between warm, cold and deep grounds over 1.6s as they enter view. Everything else stays quiet: hairlines, generous space, small labels.
+Experience mode. The artefact is a person. The hub is one vertical poster
+sheet printed in two inks, and a single seam running its full length slides
+left and right as you point, drag and scroll — widening whichever half of
+June (stories or systems) the current chapter belongs to. Work, writing,
+projects, shop, letter and contact are panels of the same sheet, never a
+list of links, never cards, never labelled sections with intro one-liners.
+Chapter names are house vocabulary: the verso, the bench, the ledger, the
+margins, the receipt, the first-Sunday letter, the closing. Nav still says
+Work / Writing / Shop / Contact for wayfinding.
 
-Five personas are skins plus voice. Modern minimal is the default. Tacky, cyber, corporate and editorial each rename the person, retitle her, rewrite the tagline and section accents, and remap every token. Same content, different presentation.
+V1's five personas, arrange/blocks system, share buttons, hero-foot
+title/tagline/pill pattern, label system, glass header and uniform reveal
+motion are all deleted. The v1 snapshot is the `v1` git tag.
 
-## Colors
-Warm and cold chapter tokens come from playbook recipe 6, shifted. Accent (burnt sienna in the default skin) is only for the primary action, focus ring, share links and the seam mark. It is never a section background or body text. Each persona remaps canvas, surface, ink, muted, accent, line, radius and fonts. Tacky and cyber are exempt from the taste bans and commit fully: chrome gradients and starbursts in tacky, neon glow and scanlines in cyber. Contrast floors hold in every persona: body text at or above 4.5:1 on its ground.
+## The seam (signature, the only one)
+Every chapter declares `data-seam` (target percent) and `data-ink`
+(warm/cold/deep/split). Targets: opening 50, verso 60, bench 34, ledger 68,
+margins 40, receipt 50, letter 72, closing 50. Pointer (opening panel),
+drag handles, keyboard, essay hover-lean and scroll all write a target; a
+hand-rolled near-critically-damped spring in `js/seam.js` integrates the
+actual value — a deliberate deviation from the plan's GSAP + Lenis spine,
+accepted for native scroll and `file://` safety. The wordmark and closing
+email are dual copies clipped by `--seam`, so moving the seam re-inks the
+name letter by letter. The minority band saturates toward its saturated
+ink, the seam casts a velocity shadow, the sheet flexes slightly while
+moving and settles flat. Reading columns hold each chapter's composed
+width (`--seam-target`) so text never rewraps mid-scroll; the sheet slides
+under the text.
+
+Reduced motion: seam rests at each chapter target, instant, no pointer
+tracking/flex/parallax. No-JS: complete static poster at composed seams.
+
+## Colour
+Two inks only. Warm field/ink/saturated and cold field/ink/saturated, deep
+pair for the receipt/closing convergence, paper ink on deep, slip paper
+for the receipt. Cross-ink detail is deliberate: in cold chapters the one
+human result sentence is warm Newsreader italic; in warm chapters the
+factual line is cold Archivo. Accent burnt sienna has four jobs — seam
+handle, focus ring, selection, one primary action per panel — never a
+field, never body text. Square corners everywhere; the only curves are
+the seam-handle ellipse and the sun in the plates.
 
 ## Typography
-Jost carries the geometric poster voice of the reference without copying its face. Newsreader italic is the second voice, used for one accent phrase per headline at most. IBM Plex Mono is only for data: prices, dates, labels with real information. Tacky swaps display to Archivo Black with Verdana body. Cyber swaps everything to IBM Plex Mono. Corporate tightens to Jost 500 sentence case. Editorial promotes Newsreader to display and body. Type ratio 1.333, display to body contrast above 6:1 in the hero.
+Two families total, mono deleted. Archivo (variable width/weight) is the
+cold/systems voice; Newsreader (variable optical size) is the warm/stories
+voice. Display:body contrast in the opening panel is poster scale. Facts
+(dates, prices, roles) live inside sentences, not in meta lines.
 
-## Layout
-Full-bleed hero, then a 1280px column with clamp gutters. Sections are content blocks driven by a config array: each block can be toggled and reordered from the Arrange panel, and the choice persists. Work highlights are asymmetric rows with the picture over half the row, never an icon card grid. Whitespace philosophy: space first, hairline second, surface lift last.
+## Imagery
+Eleven generated two-ink risograph plates (warm ochre / cold blue, grain,
+centre seam): poster, verso workbench, three work plates, four shop
+objects interleaved with the work (no shop grid), one 16:9 plate per
+essay. Optimised WebP under 300KB each. A failed image removes itself;
+the inked plate and cropped plate-word remain.
 
-## Elevation and Depth
-No shadows in the default, corporate or editorial skins. Depth is the warm/cold split, ellipse masks and hairlines. Tacky uses glossy bevels and coloured shadows on purpose. Cyber uses neon glow on accent elements only.
+## Shop and forms
+Objects sit among the work; the cart is a torn receipt slip pinned in the
+receipt chapter (quantity controls, totals, free-shipping threshold, demo
+checkout stated on the slip). The newsletter form is a sentence with an
+underlined blank; the contact form is a plain letter. Validation errors
+are sienna ink on the blank, no boxes, no shake.
 
-## Shapes
-Square media, pill controls, 4px panels in the default skin. Inset-disc pill buttons: a disc grows from the left inside the pill on hover. Tacky rounds everything to 28px. Cyber chamfers corners with clip-path. Editorial and corporate go near square.
+## Mobile
+The seam survives the phone: vertical seam kept, chapter targets clamp to
+22–78% so the minority band always shows as an ink edge with a cropped
+band word, wordmark stacks June / Hartley across the seam, drag is
+handle-only (page scroll never hijacked), targets at least 44px.
 
-## Components
-Persona switcher (five buttons, aria-pressed, persisted, hash-shareable), Arrange panel (block toggles and move up/down), share-link button per section with toast feedback, shop with quantity controls and totals, newsletter and contact forms with inline errors and success states, toast region, reading progress on essay pages.
-
-## Do's and Don'ts
-Do keep one wordmark across the seam. Do keep the accent on its four jobs. Do let personas change voice, not just colour. Don't add a second signature moment. Don't use gradient text outside tacky. Don't put mono on prose. Don't lift cards on hover. Don't use em dashes in copy.
-
-## Responsive Behavior
-Below 720px the hero halves stack, the wordmark wraps to two lines inside each half at a smaller size, and the seam becomes horizontal. Nav collapses to section links that scroll horizontally. Controls stay at least 44px. No horizontal overflow at 320px.
-
-## Known Gaps
-Imagery is authored SVG, not photography, by design. Forms and checkout are front-end only and say so. Persona voice changes headings and accents; essay body copy stays in one voice.
+## Don'ts
+No switchers or alternate skins. No eyebrow labels, tags, chips or badges.
+No left-aligned one-liner hero with a small note under it. No cards, no
+equal-weight grids, no uniform fade-up reveals. No second signature
+moment — the seam is the site.

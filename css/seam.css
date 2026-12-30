@@ -1,0 +1,107 @@
+/* Seam layer (hard-stuff): velocity shadow, sheet flex, plate counter-shift,
+   handle disc, receipt qty controls, form error ink. Loaded by js/seam.js
+   after css/style.css; layout owns everything else. Vars written by seam.js:
+   --seam (per chapter, %), --seam-shadow (px), --seam-flex, --scene-shift (px). */
+
+/* Reading columns hold the chapter's composed width (--seam-target) while
+   the seam paint, line, band word, plate and wordmark move live. If the
+   column tracked the live seam, text would rewrap mid-scroll and chapter
+   heights would feed back into the scroll choreography (verified: ledger
+   seam stalled at 53 instead of 68). The sheet slides under the text. */
+@media (min-width:721px){
+  .chapter-warm .chapter-inner{
+    width:min(42rem,calc(var(--seam-target,50%) - var(--gutter) - 3vw));
+  }
+  .chapter-cold .chapter-inner{
+    margin-left:calc(var(--seam-target,50%) + 3vw);
+    width:calc(100% - var(--seam-target,50%) - 3vw - var(--gutter));
+  }
+}
+
+/* seam casts a shadow onto the cold side; width follows seam velocity,
+   settling to the layout hairline at rest */
+.chapter .seam-line{
+  box-shadow:calc(var(--seam-shadow,6px)) 0 16px -6px rgba(29,48,64,.5);
+}
+.chapter-deep .seam-line{
+  box-shadow:calc(var(--seam-shadow,6px)) 0 16px -6px rgba(0,0,0,.55);
+}
+
+/* the sheet flexes a touch while the seam moves, flat and crisp at rest.
+   Origin on the seam so dual-copy wordmark/email re-ink without drifting. */
+[data-seam-clip]{
+  transform-origin:var(--seam,50%) 50%;
+  transform:scaleX(var(--seam-flex,1));
+}
+
+/* poster plate counter-translates against seam velocity (two printed
+   sheets sliding), settling back to centred on the seam */
+.plate-poster{
+  transform:translateX(calc(-50% + var(--scene-shift,0px)));
+}
+
+/* oval handle: inset disc grows on hover/focus, drag state holds it open */
+.seam-handle{overflow:hidden;isolation:isolate}
+.seam-handle::before{
+  content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;
+  background:var(--warm-ink,#38220f);
+  transform:scale(.25);opacity:0;
+  transition:transform .5s cubic-bezier(.25,.74,.22,.99),opacity .3s;
+}
+.seam-handle:hover::before,.seam-handle:focus-visible::before,
+.seam-handle[data-dragging="true"]::before{transform:scale(1.05);opacity:1}
+.seam-handle[data-dragging="true"]{cursor:grabbing}
+
+/* scene SVG recoloured per half (contract for any inline scene use) */
+[data-scene-ink="warm"]{
+  --scene-sky:#e7cfac;--scene-sun:#c46a35;--scene-figure:#38220f;
+  --scene-hill:#a87c5f;--scene-ground:#6e4630;--scene-line:rgba(56,34,15,.45);
+}
+[data-scene-ink="cold"]{
+  --scene-sky:#c7d6e2;--scene-sun:#5e84a3;--scene-figure:#1d3040;
+  --scene-hill:#8fa0ae;--scene-ground:#42586a;--scene-line:rgba(29,48,64,.45);
+}
+[data-scene-ink="deep"]{
+  --scene-sky:#22332c;--scene-sun:#c46a35;--scene-figure:#f0ead8;
+  --scene-hill:#2c3a2e;--scene-ground:#18241e;--scene-line:rgba(240,234,216,.4);
+}
+
+/* receipt slip: qty controls + torn bottom edge */
+.cart-line-controls{display:inline-flex;align-items:center;gap:.35rem}
+.cart-line-controls button{
+  width:44px;height:44px;border:1px solid rgba(56,34,15,.45);background:none;
+  color:inherit;font-size:1.1rem;line-height:1;cursor:pointer;border-radius:50%;
+}
+.cart-line-controls button:hover{border-color:var(--accent,#9a4a1f);color:var(--accent,#9a4a1f)}
+.cart-line-qty{min-width:1.6rem;text-align:center;font-variant-numeric:tabular-nums}
+.cart-line-total{font-variant-numeric:tabular-nums;white-space:nowrap}
+.receipt-slip{
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),97% 100%,94% calc(100% - 8px),
+    91% 100%,88% calc(100% - 8px),85% 100%,82% calc(100% - 8px),79% 100%,
+    76% calc(100% - 8px),73% 100%,70% calc(100% - 8px),67% 100%,64% calc(100% - 8px),
+    61% 100%,58% calc(100% - 8px),55% 100%,52% calc(100% - 8px),49% 100%,
+    46% calc(100% - 8px),43% 100%,40% calc(100% - 8px),37% 100%,34% calc(100% - 8px),
+    31% 100%,28% calc(100% - 8px),25% 100%,22% calc(100% - 8px),19% 100%,
+    16% calc(100% - 8px),13% 100%,10% calc(100% - 8px),7% 100%,4% calc(100% - 8px),
+    1% 100%,0 calc(100% - 8px));
+}
+
+/* form-as-sentence: invalid blank gets sienna ink, no box, no shake */
+.letter-sentence input[aria-invalid="true"],
+.write-line input[aria-invalid="true"],
+.letter-write textarea[aria-invalid="true"]{
+  border-bottom-color:#b3261e;color:#8a2a12;
+}
+.chapter-deep .write-line input[aria-invalid="true"],
+.chapter-deep .letter-write textarea[aria-invalid="true"]{
+  border-bottom-color:#f2b28c;color:#f2b28c;
+}
+
+@media (prefers-reduced-motion:reduce){
+  [data-seam-clip]{transform:none}
+  .plate-poster{transform:translateX(-50%)}
+  .seam-handle::before{transition:none}
+}
+@media print{
+  .seam-handle{display:none}
+}

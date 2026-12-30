@@ -1,14 +1,11 @@
-/* Pure logic for the hub. Works in the browser (window.HubLogic) and in Node for tests. */
+/* Pure logic for the hub. Works in the browser (window.HubLogic) and in Node for tests.
+   v2: persona/block/hash systems deleted; cart, forms and seam maths remain. */
 (function (root, factory) {
   var api = factory();
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; }
   root.HubLogic = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-
-  var PERSONA_IDS = ['minimal', 'tacky', 'cyber', 'corporate', 'editorial'];
-
-  function isPersona(id) { return PERSONA_IDS.indexOf(id) !== -1; }
 
   function validateEmail(value) {
     var v = String(value == null ? '' : value).trim();
@@ -31,7 +28,8 @@
     return { ok: Object.keys(errors).length === 0, errors: errors };
   }
 
-  /* cart: {productId: qty}; products: [{id, price}] price in cents */
+  /* cart: {productId: qty}; products: [{id, price}] price in cents.
+     Shipping: free at $75+, otherwise $6 flat, $0 when empty. */
   function cartTotals(cart, products) {
     var byId = {};
     products.forEach(function (p) { byId[p.id] = p; });
@@ -44,7 +42,11 @@
       lines.push({ id: id, qty: qty, unit: byId[id].price, line: line });
     });
     var shipping = subtotal === 0 ? 0 : (subtotal >= 7500 ? 0 : 600);
-    return { count: count, subtotal: subtotal, shipping: shipping, total: subtotal + shipping, lines: lines };
+    return {
+      count: count, subtotal: subtotal, shipping: shipping,
+      total: subtotal + shipping, lines: lines,
+      toFreeShipping: subtotal === 0 || subtotal >= 7500 ? 0 : 7500 - subtotal
+    };
   }
 
   function formatMoney(cents) {
@@ -53,57 +55,37 @@
     return sign + '$' + Math.floor(abs / 100) + '.' + String(abs % 100).padStart(2, '0');
   }
 
-  /* Hash format: #persona=cyber&s=shop  (s = section id, optional) */
-  function parseHash(hash) {
-    var out = { persona: null, section: null };
-    var raw = String(hash || '').replace(/^#/, '');
-    if (!raw) return out;
-    raw.split('&').forEach(function (pair) {
-      var i = pair.indexOf('=');
-      if (i === -1) { if (!out.section) out.section = decodeURIComponent(pair); return; }
-      var k = pair.slice(0, i), v = decodeURIComponent(pair.slice(i + 1));
-      if (k === 'persona' && isPersona(v)) out.persona = v;
-      if (k === 's') out.section = v;
-    });
-    return out;
+  /* Seam maths. The seam is one percent value for the whole sheet.
+     Pointer/drag bounds: 32-68 desktop, 22-78 on small screens.
+     Chapter targets themselves may sit outside drag bounds (letter: 72). */
+  function clampSeam(value, smallScreen) {
+    var lo = smallScreen ? 22 : 32, hi = smallScreen ? 78 : 68;
+    return Math.min(hi, Math.max(lo, Number(value) || 50));
   }
 
-  function buildHash(persona, section) {
-    var parts = [];
-    if (isPersona(persona)) parts.push('persona=' + persona);
-    if (section) parts.push('s=' + encodeURIComponent(section));
-    return '#' + parts.join('&');
-  }
+  function smoothstep(t) { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); }
 
-  /* Apply block config: [{id, enabled}] in display order to a list of ids.
-     Unknown ids in config are dropped, missing ids are appended enabled. */
-  function resolveBlockOrder(config, allIds) {
-    var seen = {}, order = [];
-    (config || []).forEach(function (entry) {
-      if (!entry || allIds.indexOf(entry.id) === -1 || seen[entry.id]) return;
-      seen[entry.id] = true;
-      order.push({ id: entry.id, enabled: entry.enabled !== false });
-    });
-    allIds.forEach(function (id) {
-      if (!seen[id]) order.push({ id: id, enabled: true });
-    });
-    return order;
-  }
-
-  function moveBlock(config, id, dir) {
-    var list = config.slice();
-    var i = list.findIndex(function (e) { return e.id === id; });
-    var j = i + dir;
-    if (i === -1 || j < 0 || j >= list.length) return list;
-    var tmp = list[i]; list[i] = list[j]; list[j] = tmp;
-    return list;
+  /* anchors: [{at: scrollY where chapter centre meets viewport centre, target: seam %}]
+     sorted by `at`. Returns the scroll-driven seam target at scrollY,
+     smoothstep-blended between neighbouring chapters. */
+  function seamAt(scrollY, anchors) {
+    if (!anchors || !anchors.length) return 50;
+    if (scrollY <= anchors[0].at) return anchors[0].target;
+    var last = anchors[anchors.length - 1];
+    if (scrollY >= last.at) return last.target;
+    for (var i = 0; i < anchors.length - 1; i++) {
+      var a = anchors[i], b = anchors[i + 1];
+      if (scrollY >= a.at && scrollY <= b.at) {
+        var span = Math.max(1, b.at - a.at);
+        return a.target + (b.target - a.target) * smoothstep((scrollY - a.at) / span);
+      }
+    }
+    return last.target;
   }
 
   return {
-    PERSONA_IDS: PERSONA_IDS, isPersona: isPersona,
     validateEmail: validateEmail, validateContact: validateContact,
     cartTotals: cartTotals, formatMoney: formatMoney,
-    parseHash: parseHash, buildHash: buildHash,
-    resolveBlockOrder: resolveBlockOrder, moveBlock: moveBlock
+    clampSeam: clampSeam, seamAt: seamAt
   };
 });
