@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-persona="minimal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet interfaces, loud consequences: June Hartley</title>
+<meta name="description" content="The most respectful software I use barely speaks. The least respectful never stops. Notes from both ends, by June Hartley.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function(){try{
+  var m=location.hash.match(/persona=([a-z]+)/);
+  var p=(m&&m[1])||localStorage.getItem('hub-persona')||'minimal';
+  if(['minimal','tacky','cyber','corporate','editorial'].indexOf(p)===-1)p='minimal';
+  document.documentElement.dataset.persona=p;
+  document.documentElement.classList.add('js');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');
+}catch(e){document.documentElement.classList.add('js');}})();
+</script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to essay</a>
+<header class="site-head">
+  <a class="brand" href="../index.html" data-p="brand">June Hartley</a>
+  <nav class="head-nav" aria-label="Sections">
+    <a href="../index.html#persona=minimal&amp;s=writing">Writing</a>
+    <a href="../index.html#persona=minimal&amp;s=shop">Shop</a>
+    <a href="../index.html#persona=minimal&amp;s=contact">Contact</a>
+  </nav>
+  <div class="persona-switch" role="group" aria-label="Choose a persona">
+    <span class="persona-label" data-p="switchLabel">Persona</span>
+    <button type="button" data-set-persona="minimal" aria-pressed="true">Minimal</button>
+    <button type="button" data-set-persona="tacky" aria-pressed="false">Tacky</button>
+    <button type="button" data-set-persona="cyber" aria-pressed="false">Cyber</button>
+    <button type="button" data-set-persona="corporate" aria-pressed="false">Corporate</button>
+    <button type="button" data-set-persona="editorial" aria-pressed="false">Editorial</button>
+  </div>
+</header>
+
+<main class="essay-page" id="main">
+  <p class="meta">Essay, September 2026, 6 minute read</p>
+  <h1>Quiet interfaces, loud consequences</h1>
+  <p class="lede">The most respectful software I use barely speaks. The least respectful never stops. Notes from both ends.</p>
+
+  <p class="drop">The tide board I built for my street has no notifications, no account, and one screen. People thank me for it in the supermarket. The banking app on the same phone sends me a weekly summary, a monthly summary, a badge, a banner and, last Tuesday, a congratulations message for opening it. Nobody has ever thanked a bank in a supermarket.</p>
+  <p>We tend to describe this difference as tone, as if one product were polite and the other rude. I think it is closer to economics. Quiet software is usually paid for once, or maintained by someone with a reason other than growth. Loud software is paid by the interruption. The interface is just where the invoice becomes visible.</p>
+
+  <h2>What quiet actually means</h2>
+  <p>Quiet is not minimalism, and it is certainly not grey text on white. A quiet interface can be colourful, dense and opinionated. What makes it quiet is that it speaks when spoken to, finishes its sentences, and lets you leave. It does not manufacture urgency. It does not count your streaks. When something goes wrong, it says what happened and what to do next, in that order.</p>
+  <p>The field crews I design for work beyond phone coverage, in gloves, in glare. For them, every extra tap is a small physical cost and every ambiguous message is a reason to drive back to the depot. Designing for them cured me of decorative complexity faster than any style guide. If a screen cannot justify itself to a tired person in bright sun, it does not ship.</p>
+
+  <p class="pullquote">Every interface is an argument about what deserves your time.</p>
+
+  <h2>The loud end of the shelf</h2>
+  <p>Loud interfaces are not badly designed. That is the uncomfortable part. The badge, the banner and the congratulations message are each the result of competent people hitting a metric. The consequence lands elsewhere: a low, constant hum of obligation, the sense that your tools are slightly disappointed in you. Multiply that by forty apps and you get the modern feeling of being behind on a life you are actively living.</p>
+  <p>I do not have a programme for fixing this, and I distrust people who do. I have a test, which I run on my own work and offer here. Open the thing. Do the task. Close it. Then ask: did it try to keep me? If the honest answer is yes, the design is not finished, whatever the metrics say. Quiet is a feature. It might be the feature.</p>
+
+  <nav class="essay-nav" aria-label="More reading">
+    <a href="attention-ledger.html">Previous essay: The attention ledger</a>
+    <a href="../index.html#persona=minimal&amp;s=writing">Back to all writing</a>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  <p data-p="footerLine">June Hartley. Systems on one side, stories on the other, same person throughout.</p>
+  <p class="meta">Fictional person built for a design lab.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../js/logic.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

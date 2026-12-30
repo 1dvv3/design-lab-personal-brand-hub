@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-persona="minimal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The attention ledger: June Hartley</title>
+<meta name="description" content="Every app keeps books on you. What happens when you keep books back, on paper, for one month? An essay by June Hartley.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function(){try{
+  var m=location.hash.match(/persona=([a-z]+)/);
+  var p=(m&&m[1])||localStorage.getItem('hub-persona')||'minimal';
+  if(['minimal','tacky','cyber','corporate','editorial'].indexOf(p)===-1)p='minimal';
+  document.documentElement.dataset.persona=p;
+  document.documentElement.classList.add('js');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');
+}catch(e){document.documentElement.classList.add('js');}})();
+</script>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to essay</a>
+<header class="site-head">
+  <a class="brand" href="../index.html" data-p="brand">June Hartley</a>
+  <nav class="head-nav" aria-label="Sections">
+    <a href="../index.html#persona=minimal&amp;s=writing">Writing</a>
+    <a href="../index.html#persona=minimal&amp;s=shop">Shop</a>
+    <a href="../index.html#persona=minimal&amp;s=contact">Contact</a>
+  </nav>
+  <div class="persona-switch" role="group" aria-label="Choose a persona">
+    <span class="persona-label" data-p="switchLabel">Persona</span>
+    <button type="button" data-set-persona="minimal" aria-pressed="true">Minimal</button>
+    <button type="button" data-set-persona="tacky" aria-pressed="false">Tacky</button>
+    <button type="button" data-set-persona="cyber" aria-pressed="false">Cyber</button>
+    <button type="button" data-set-persona="corporate" aria-pressed="false">Corporate</button>
+    <button type="button" data-set-persona="editorial" aria-pressed="false">Editorial</button>
+  </div>
+</header>
+
+<main class="essay-page" id="main">
+  <p class="meta">Essay, November 2026, 8 minute read</p>
+  <h1>The attention ledger</h1>
+  <p class="lede">Every app keeps books on you. What happens when you keep books back, on paper, for one month?</p>
+
+  <p class="drop">In October I bought a ledger-ruled notebook, the kind with faint red columns that accountants used before spreadsheets ate their profession, and I started writing down where my attention went. Not screen time. The phone already reports that, in the tone of a disappointed parent. I wanted the other ledger: what I gave my mind to, on purpose and by accident, and what it cost the things I claim to care about.</p>
+  <p>The rules were simple. One line per withdrawal. Time, amount in minutes, and a note in plain words. No categories in advance, because categories are where honesty goes to be filed. If I checked the news while the kettle boiled, that was a line. If I sat on the back step doing nothing for twenty minutes, that was a line too, and it turned out to be the most interesting entry of the month.</p>
+
+  <h2>What the columns showed</h2>
+  <p>By the second week, patterns I would have denied in conversation were sitting in my own handwriting. The largest single expense was not social media, which I barely use. It was context switching at work: the small, constant tax of glancing at messages between tasks, each glance cheap, the sum ruinous. Forty lines of three minutes is two hours, and nobody budgets for it because nobody decides to spend it.</p>
+  <p>The second pattern was kinder. The entries I rated highest, looking back, were almost never the productive ones. They were maintenance: fixing the bike, weeding the verge, oiling the hinge that had squeaked since winter. Attention spent on physical things returned something visible. Attention spent on feeds returned only the feeling of having been somewhere.</p>
+
+  <p class="pullquote">Nobody decides to spend the small amounts. That is exactly why they add up.</p>
+
+  <h2>Keeping books back</h2>
+  <p>The platforms that measure us do it to sell the measurement. Their ledgers are precise about clicks and silent about regret. A paper ledger reverses the arrangement. It is imprecise about minutes and exact about meaning, because the only person who can write the note column is the person who was there.</p>
+  <p>I am not going to claim the notebook changed my life. It changed three things, which is a more believable number. Messages now wait for two set times a day. The phone charges in the kitchen, not the bedroom. And the back step, twenty minutes, nothing, is in the calendar with the same status as a meeting. The ledger stays on the desk. Some weeks I fill it in. Some weeks the blank columns accuse me more effectively than any app could.</p>
+  <p>If you try it, buy the cheapest notebook you can find. The point is not the stationery. The point is that for once, the books are yours.</p>
+
+  <nav class="essay-nav" aria-label="More reading">
+    <a href="../index.html#persona=minimal&amp;s=writing">Back to all writing</a>
+    <a href="quiet-interfaces.html">Next essay: Quiet interfaces, loud consequences</a>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  <p data-p="footerLine">June Hartley. Systems on one side, stories on the other, same person throughout.</p>
+  <p class="meta">Fictional person built for a design lab.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../js/logic.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

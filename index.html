@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en" data-persona="minimal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>June Hartley: systems and stories</title>
+<meta name="description" content="The personal hub of June Hartley, product designer and essayist. Work, writing, projects, a small shop, and a monthly letter.">
+<meta name="theme-color" content="#f4efe6">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+/* Pre-paint: persona from hash or storage, motion class, no flash of wrong skin. */
+(function(){try{
+  var m=location.hash.match(/persona=([a-z]+)/);
+  var p=(m&&m[1])||localStorage.getItem('hub-persona')||'minimal';
+  if(['minimal','tacky','cyber','corporate','editorial'].indexOf(p)===-1)p='minimal';
+  document.documentElement.dataset.persona=p;
+  document.documentElement.classList.add('js');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');
+}catch(e){document.documentElement.classList.add('js');}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- One scene, used twice. Each hero half recolours it through CSS variables. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="scene" viewBox="0 0 600 760">
+    <rect width="600" height="760" fill="var(--scene-sky)"/>
+    <ellipse cx="300" cy="300" rx="150" ry="190" fill="var(--scene-sun)"/>
+    <path d="M300 150c62 0 104 44 104 104 0 46-24 76-52 94 58 14 108 62 128 132H120c20-70 70-118 128-132-28-18-52-48-52-94 0-60 42-104 104-104z" fill="var(--scene-figure)"/>
+    <path d="M0 560c110-70 210-86 320-52 96 30 180 20 280-34v286H0z" fill="var(--scene-hill)"/>
+    <path d="M0 640c140-54 260-58 400-24 78 19 142 14 200-8v152H0z" fill="var(--scene-ground)"/>
+    <g stroke="var(--scene-line)" stroke-width="2" fill="none">
+      <path d="M40 120h150M40 152h96M410 120h150M464 152h96"/>
+      <circle cx="300" cy="300" r="228"/>
+    </g>
+  </symbol>
+  <symbol id="scene-wide" viewBox="0 0 800 500">
+    <rect width="800" height="500" fill="var(--scene-sky)"/>
+    <ellipse cx="560" cy="190" rx="120" ry="140" fill="var(--scene-sun)"/>
+    <path d="M0 330c150-90 300-104 470-58 130 35 230 22 330-30v258H0z" fill="var(--scene-hill)"/>
+    <path d="M0 410c180-58 360-60 540-22 100 21 180 16 260-10v122H0z" fill="var(--scene-ground)"/>
+    <g stroke="var(--scene-line)" stroke-width="2" fill="none"><path d="M60 90h220M60 122h140"/><circle cx="560" cy="190" r="178"/></g>
+  </symbol>
+</svg>
+
+<header class="site-head" id="siteHead">
+  <a class="brand" href="#top" data-p="brand">June Hartley</a>
+  <nav class="head-nav" aria-label="Sections">
+    <a href="#work">Work</a><a href="#writing">Writing</a><a href="#projects">Projects</a><a href="#shop">Shop</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="persona-switch" role="group" aria-label="Choose a persona">
+    <span class="persona-label" data-p="switchLabel">Persona</span>
+    <button type="button" data-set-persona="minimal" aria-pressed="true">Minimal</button>
+    <button type="button" data-set-persona="tacky" aria-pressed="false">Tacky</button>
+    <button type="button" data-set-persona="cyber" aria-pressed="false">Cyber</button>
+    <button type="button" data-set-persona="corporate" aria-pressed="false">Corporate</button>
+    <button type="button" data-set-persona="editorial" aria-pressed="false">Editorial</button>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" data-p="marquee">welcome 2 my site!! sign the guestbook!! junie hartley fan club!! est. 2004!!</div></div>
+
+<main id="main">
+<!-- ================= HERO: split halves, one wordmark ================= -->
+<section class="hero" id="top" data-chapter="split" aria-label="Introduction">
+  <div class="half half-warm">
+    <div class="half-scene"><svg role="img" aria-label="Abstract portrait in warm tones: a figure before a low sun over hills"><use href="#scene"/></svg></div>
+    <p class="half-tag half-tag-left" data-p="warmTag">Stories: essays, letters, slow reading</p>
+    <h1 class="wordmark" aria-hidden="true"><span data-p="wordmark">June Hartley</span></h1>
+  </div>
+  <div class="half half-cold">
+    <div class="half-scene"><svg aria-hidden="true"><use href="#scene"/></svg></div>
+    <p class="half-tag half-tag-right" data-p="coldTag">Systems: product design, tools, interfaces</p>
+    <p class="wordmark" aria-hidden="true"><span data-p="wordmark">June Hartley</span></p>
+  </div>
+  <span class="sr-only" data-p="nameSr">June Hartley</span>
+  <div class="hero-foot">
+    <div class="hero-intro">
+      <p class="hero-title" data-p="title">Product designer and essayist</p>
+      <p class="hero-tagline" data-p="tagline">I design tools people can put down, and write about what attention costs.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#writing"><span data-p="ctaPrimary">Read the essays</span></a>
+      <a class="btn" href="#work"><span data-p="ctaSecondary">See the work</span></a>
+    </div>
+  </div>
+  <a class="oval-next" href="#about" aria-label="Scroll to about"><span aria-hidden="true">&#8595;</span></a>
+</section>
+
+<div class="arrange-bar">
+  <button type="button" class="arrange-toggle" id="arrangeToggle" aria-expanded="false" aria-controls="arrangePanel">Arrange sections</button>
+  <p class="arrange-note">This page is built from content blocks. Toggle or reorder them; your layout is saved on this device.</p>
+</div>
+<div class="arrange-panel" id="arrangePanel" hidden>
+  <ul id="arrangeList"></ul>
+  <button type="button" class="btn btn-small" id="arrangeReset">Reset layout</button>
+</div>
+
+<div id="blocks">
+
+<!-- ================= ABOUT ================= -->
+<section class="block chapter-warm" id="about" data-block="about" data-chapter="warm" aria-labelledby="about-h">
+  <div class="wrap split-uneven">
+    <div>
+      <h2 id="about-h" data-p="aboutH">Two halves, one practice</h2>
+      <p class="lede" data-p="aboutLede">By day I lead product design for a small tools company. By early morning I write essays about attention, maintenance and the objects we keep.</p>
+      <p>The split is not a brand exercise. Design work taught me that every interface is an argument about what deserves your time. Writing is where I check whether I believe my own arguments. Each half keeps the other honest, and both answer to the same calendar.</p>
+      <p>I live in a weatherboard house with a leaking gutter I keep meaning to fix, a shelf of repaired radios, and a rule that no screen comes to the breakfast table.</p>
+    </div>
+    <dl class="spec">
+      <div><dt>Based</dt><dd data-p="based">Fremantle, Western Australia</dd></div>
+      <div><dt>Day job</dt><dd>Principal product designer, tools for field crews</dd></div>
+      <div><dt>Writing</dt><dd>Monthly letter, two essay collections in progress</dd></div>
+      <div><dt>Currently</dt><dd>Rebuilding a 1978 shortwave receiver, badly</dd></div>
+      <div><dt>Availability</dt><dd data-p="availability">One advisory slot from March</dd></div>
+    </dl>
+  </div>
+  <button type="button" class="share-btn" data-share="about">Copy link to this section</button>
+</section>
+
+<!-- ================= WORK ================= -->
+<section class="block chapter-cold" id="work" data-block="work" data-chapter="cold" aria-labelledby="work-h">
+  <div class="wrap">
+    <h2 id="work-h" data-p="workH">Selected work</h2>
+    <p class="section-intro">Three projects that still hold up. Each one shipped, each one taught me something I now charge for.</p>
+
+    <article class="work-row">
+      <div class="work-media scene-a"><svg role="img" aria-label="Abstract cold landscape panel for the Fieldlog project"><use href="#scene-wide"/></svg></div>
+      <div class="work-copy">
+        <p class="meta">2024 to now, product design lead</p>
+        <h3>Fieldlog, offline notes for survey crews</h3>
+        <p>Crews working beyond phone coverage were losing a day a week to re-typing paper notes. Fieldlog records structured observations offline and reconciles them at the depot, conflicts shown side by side instead of silently merged. Sync errors fell from a weekly argument to a rare, boring event.</p>
+        <p class="work-result">Result: re-entry time cut by roughly two thirds across 40 crews in the first season.</p>
+      </div>
+    </article>
+
+    <article class="work-row work-row-flip">
+      <div class="work-media scene-b"><svg role="img" aria-label="Abstract warm landscape panel for the Reading Room project"><use href="#scene-wide"/></svg></div>
+      <div class="work-copy">
+        <p class="meta">2022 to 2024, design and front-end</p>
+        <h3>Reading Room, a library catalogue that respects queues</h3>
+        <p>A public library catalogue rebuilt around one question: where am I in the queue, and what happens next? Holds, renewals and fines explained in plain sentences, with the due date printed larger than the title. Staff stopped fielding the same three phone calls.</p>
+        <p class="work-result">Result: catalogue support calls down by half in the first quarter after launch.</p>
+      </div>
+    </article>
+
+    <article class="work-row">
+      <div class="work-media scene-c"><svg role="img" aria-label="Abstract deep green landscape panel for the Tide Table project"><use href="#scene-wide"/></svg></div>
+      <div class="work-copy">
+        <p class="meta">2021, solo build</p>
+        <h3>Tide Table, one screen, no account</h3>
+        <p>A single-page tide and swell board for the break at the end of my street. No login, no feed, no notifications. It loads on a cracked phone with one bar of signal and answers in under a second. It is the design I point to when clients ask what restraint buys.</p>
+        <p class="work-result">Result: still the most visited thing I have made, with zero marketing.</p>
+      </div>
+    </article>
+  </div>
+  <button type="button" class="share-btn" data-share="work">Copy link to this section</button>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="block chapter-warm" id="writing" data-block="writing" data-chapter="warm" aria-labelledby="writing-h">
+  <div class="wrap">
+    <h2 id="writing-h" data-p="writingH">Writing</h2>
+    <p class="section-intro">Essays on attention and maintenance. Two are published here in full; the rest live in the monthly letter first.</p>
+    <ul class="essay-list">
+      <li>
+        <a href="essays/attention-ledger.html">
+          <span class="essay-title">The attention ledger</span>
+          <span class="essay-meta">Essay, 8 min, November 2026</span>
+          <span class="essay-dek">Every app keeps books on you. What happens when you keep books back, on paper, for one month?</span>
+        </a>
+      </li>
+      <li>
+        <a href="essays/quiet-interfaces.html">
+          <span class="essay-title">Quiet interfaces, loud consequences</span>
+          <span class="essay-meta">Essay, 6 min, September 2026</span>
+          <span class="essay-dek">The most respectful software I use barely speaks. The least respectful never stops. Notes from both ends.</span>
+        </a>
+      </li>
+      <li class="essay-draft">
+        <span class="essay-title">In praise of the repair manual</span>
+        <span class="essay-meta">In draft, letter subscribers first</span>
+        <span class="essay-dek">A good manual assumes you are competent and tired. Most software assumes the opposite.</span>
+      </li>
+      <li class="essay-draft">
+        <span class="essay-title">The gutter, the radio, the roadmap</span>
+        <span class="essay-meta">In draft, letter subscribers first</span>
+        <span class="essay-dek">Maintenance is a design discipline. My house is the case study I cannot close.</span>
+      </li>
+    </ul>
+  </div>
+  <button type="button" class="share-btn" data-share="writing">Copy link to this section</button>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="block chapter-cold" id="projects" data-block="projects" data-chapter="cold" aria-labelledby="projects-h">
+  <div class="wrap">
+    <h2 id="projects-h" data-p="projectsH">Side projects</h2>
+    <p class="section-intro">Small things built to answer a question. Status is stated plainly, including the abandoned ones.</p>
+    <ul class="project-list">
+      <li><h3>Paper Trail</h3><p>A printable weekly planner that treats unfinished tasks as data, not failure. Version 3, used by about 900 people I have never met.</p><p class="meta">Status: maintained</p></li>
+      <li><h3>Second Shelf</h3><p>A neighbourhood book-swap board with no accounts and a strict one-in, one-out rule. Runs on a corkboard API, which is to say, a corkboard.</p><p class="meta">Status: running since 2023</p></li>
+      <li><h3>Signal Garden</h3><p>Shortwave listening logs plotted as a garden: each station a plant, each fade a season. Beautiful, useless, mine.</p><p class="meta">Status: occasional</p></li>
+      <li><h3>Inbox Zero Hour</h3><p>An experiment in answering all mail in one weekly hour. It failed in week five, instructively.</p><p class="meta">Status: abandoned, write-up in the letter archive</p></li>
+    </ul>
+  </div>
+  <button type="button" class="share-btn" data-share="projects">Copy link to this section</button>
+</section>
+
+<!-- ================= SHOP ================= -->
+<section class="block chapter-deep" id="shop" data-block="shop" data-chapter="deep" aria-labelledby="shop-h">
+  <div class="wrap">
+    <h2 id="shop-h" data-p="shopH">The small shop</h2>
+    <p class="section-intro">Four things, made in small runs. Prices in Australian dollars. This is a demonstration shop: the cart works, checkout does not take money.</p>
+    <div class="shop-grid">
+      <div class="shop-items" id="shopItems">
+        <article class="product" data-id="ledger" data-name="Attention Ledger notebook" data-price="2400">
+          <div class="product-media scene-a"><svg aria-hidden="true"><use href="#scene-wide"/></svg></div>
+          <h3>Attention Ledger notebook</h3>
+          <p>A5, 96 pages of ledger-ruled paper for keeping books on your own attention. Lay-flat binding, no motivational quotes.</p>
+          <p class="price">$24.00</p>
+          <button type="button" class="btn btn-small" data-add="ledger">Add to cart</button>
+        </article>
+        <article class="product" data-id="print" data-name="Two Halves risograph print" data-price="4500">
+          <div class="product-media scene-b"><svg aria-hidden="true"><use href="#scene-wide"/></svg></div>
+          <h3>Two Halves risograph print</h3>
+          <p>The warm and cold halves from the top of this page, printed in two inks on recycled stock. A3, edition of 100.</p>
+          <p class="price">$45.00</p>
+          <button type="button" class="btn btn-small" data-add="print">Add to cart</button>
+        </article>
+        <article class="product" data-id="planner" data-name="Paper Trail planner, annual" data-price="3200">
+          <div class="product-media scene-c"><svg aria-hidden="true"><use href="#scene-wide"/></svg></div>
+          <h3>Paper Trail planner, annual</h3>
+          <p>52 weekly spreads with room for what did not get done, and why. Undated, start any Monday you like.</p>
+          <p class="price">$32.00</p>
+          <button type="button" class="btn btn-small" data-add="planner">Add to cart</button>
+        </article>
+        <article class="product" data-id="zine" data-name="Maintenance Notes zine, issue 2" data-price="1200">
+          <div class="product-media scene-d"><svg aria-hidden="true"><use href="#scene-wide"/></svg></div>
+          <h3>Maintenance Notes zine, issue 2</h3>
+          <p>32 pages on gutters, radios and software that expects to be repaired. Stapled, photocopied, posted with a stamp.</p>
+          <p class="price">$12.00</p>
+          <button type="button" class="btn btn-small" data-add="zine">Add to cart</button>
+        </article>
+      </div>
+      <aside class="cart" aria-labelledby="cart-h">
+        <h3 id="cart-h">Cart</h3>
+        <p class="cart-empty" id="cartEmpty">Nothing here yet. Add something from the shelf.</p>
+        <ul class="cart-lines" id="cartLines"></ul>
+        <dl class="cart-totals">
+          <div><dt>Subtotal</dt><dd id="cartSubtotal">$0.00</dd></div>
+          <div><dt>Shipping</dt><dd id="cartShipping">$0.00</dd></div>
+          <div class="cart-grand"><dt>Total</dt><dd id="cartTotal">$0.00</dd></div>
+        </dl>
+        <p class="cart-note">Free shipping at $75.00 and over, otherwise $6.00 flat.</p>
+        <button type="button" class="btn btn-primary" id="checkoutBtn" disabled>Checkout (demo)</button>
+        <p class="form-msg" id="checkoutMsg" role="status"></p>
+      </aside>
+    </div>
+  </div>
+  <button type="button" class="share-btn" data-share="shop">Copy link to this section</button>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<section class="block chapter-warm" id="newsletter" data-block="newsletter" data-chapter="warm" aria-labelledby="newsletter-h">
+  <div class="wrap split-uneven">
+    <div>
+      <h2 id="newsletter-h" data-p="newsletterH">The monthly letter</h2>
+      <p class="lede" data-p="newsletterLede">One essay, one repaired object, one thing worth your attention. First Sunday of the month, no exceptions for product launches.</p>
+      <p>About 4,200 readers. Unsubscribe is one click and I read every reply, though answers can take a week.</p>
+    </div>
+    <form id="newsletterForm" novalidate>
+      <label for="nlEmail">Email address</label>
+      <div class="form-row">
+        <input id="nlEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="nlError nlMsg">
+        <button type="submit" class="btn btn-primary"><span data-p="newsletterCta">Subscribe</span></button>
+      </div>
+      <p class="field-error" id="nlError" role="alert"></p>
+      <p class="form-msg" id="nlMsg" role="status"></p>
+      <p class="form-fine">Front-end demo form. Nothing is sent or stored on a server.</p>
+    </form>
+  </div>
+  <button type="button" class="share-btn" data-share="newsletter">Copy link to this section</button>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="block chapter-cold" id="contact" data-block="contact" data-chapter="cold" aria-labelledby="contact-h">
+  <div class="wrap split-uneven">
+    <div>
+      <h2 id="contact-h" data-p="contactH">Contact</h2>
+      <p class="lede" data-p="contactLede">Advisory work, speaking, or a correction to something I wrote. Corrections get answered first.</p>
+      <p>Prefer email? <button type="button" class="copy-email" id="copyEmail">hello@junehartley.example</button> <span class="copy-state" id="copyState" aria-live="polite"></span></p>
+      <p class="meta">Fictional person, fictional inbox. The copy button is real.</p>
+    </div>
+    <form id="contactForm" novalidate>
+      <label for="cName">Your name</label>
+      <input id="cName" name="name" type="text" autocomplete="name" aria-describedby="cNameError">
+      <p class="field-error" id="cNameError" role="alert"></p>
+      <label for="cEmail">Email address</label>
+      <input id="cEmail" name="email" type="email" autocomplete="email" aria-describedby="cEmailError">
+      <p class="field-error" id="cEmailError" role="alert"></p>
+      <label for="cMessage">Message</label>
+      <textarea id="cMessage" name="message" rows="5" aria-describedby="cMessageError"></textarea>
+      <p class="field-error" id="cMessageError" role="alert"></p>
+      <button type="submit" class="btn btn-primary"><span data-p="contactCta">Send message</span></button>
+      <p class="form-msg" id="contactMsg" role="status"></p>
+      <p class="form-fine">Front-end demo form. Your message stays in this browser tab.</p>
+    </form>
+  </div>
+  <button type="button" class="share-btn" data-share="contact">Copy link to this section</button>
+</section>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <p data-p="footerLine">June Hartley. Systems on one side, stories on the other, same person throughout.</p>
+  <p class="meta">Fictional person built for a design lab. Persona, layout and cart persist on this device. Share links carry the persona in the address.</p>
+  <p><a href="#top">Back to the top</a></p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
