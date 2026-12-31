@@ -108,10 +108,23 @@
   var lean = 0;               // essay/letter hover-focus lean toward warm
   var dragging = null, dragVel = 0, lastDragT = 0, lastDragVal = 50;
   var lastInt = -1, lastChapter = '';
+  /* v4 invitation breath: one gentle 50 -> 57 -> 50 lean on first load
+     (once per session, never under reduced motion) so the seam teaches
+     itself by moving; any real input cancels it instantly. */
+  var inviteStart = 0, inviteDone = false;
+  function inviteTarget(now) {
+    if (!inviteStart || inviteDone) return null;
+    var t = (now - inviteStart) / 1600;
+    if (t >= 1) { inviteDone = true; inviteStart = 0; return null; }
+    return 50 + 7 * Math.sin(Math.PI * t);
+  }
+  function cancelInvite() { inviteDone = true; inviteStart = 0; }
 
   function currentTarget() {
     if (manual !== null) return manual;
     if (pointerRaw !== null) return pointerLag;
+    var invite = inviteTarget(performance.now());
+    if (invite !== null) return invite;
     return clamp(scrollTarget() + lean, 12, 90);
   }
 
@@ -324,6 +337,12 @@
       c.el.style.setProperty('--clip', clamp((seamPx - c.left) / c.width * 100, 0, 100).toFixed(2) + '%');
     });
     breathe(x);
+    /* v4 payoff coupling: the widened corner speaks at full ink, the
+       narrowed corner eases back — dragging chooses a half of June */
+    var warmO = x >= 50 ? 1 : Math.max(0.52, 1 - (50 - x) / 18 * 0.48);
+    var coldO = x <= 50 ? 1 : Math.max(0.52, 1 - (x - 50) / 18 * 0.48);
+    root.setProperty('--corner-warm-o', warmO.toFixed(3));
+    root.setProperty('--corner-cold-o', coldO.toFixed(3));
     paintGrounds();
     paintParallax();
     var rounded = Math.round(x);
@@ -364,7 +383,7 @@
       x += v * h;
     }
     var pointerSettled = pointerRaw === null || Math.abs(pointerRaw - pointerLag) < 0.02;
-    if (Math.abs(target - x) < 0.01 && Math.abs(v) < 0.05 && pointerSettled) {
+    if (!inviteStart && Math.abs(target - x) < 0.01 && Math.abs(v) < 0.05 && pointerSettled) {
       x = target; v = 0; paint(); return;
     }
     paint();
@@ -377,6 +396,7 @@
   /* --- scroll choreography --- */
   var scrollEndTimer = null;
   window.addEventListener('scroll', function () {
+    if (window.scrollY > 40) cancelInvite();
     if (manual !== null && !dragging && performance.now() - manualSetAt > 350 && Math.abs(window.scrollY - manualScrollY) > 30) {
       manual = null;
     }
@@ -388,6 +408,7 @@
 
   /* --- pointer in the opening panel (fine pointers only, lagged) --- */
   hero.addEventListener('pointermove', function (ev) {
+    if (inviteStart) cancelInvite(); /* real hand takes over mid-breath */
     if (reduced.matches || !finePointer.matches || dragging) return;
     if (ev.pointerType && ev.pointerType !== 'mouse' && ev.pointerType !== 'pen') return;
     var val = ev.clientX / window.innerWidth * 100;
@@ -416,6 +437,7 @@
   }
   handles.forEach(function (handle) {
     handle.addEventListener('pointerdown', function (ev) {
+      cancelInvite();
       dragging = handle;
       handle.dataset.dragging = 'true';
       try { handle.setPointerCapture(ev.pointerId); } catch (e) {}
@@ -447,6 +469,7 @@
     handle.addEventListener('pointerup', endDrag);
     handle.addEventListener('pointercancel', endDrag);
     handle.addEventListener('keydown', function (ev) {
+      cancelInvite();
       var step = ev.shiftKey ? 5 : 1, handled = true, b = bounds();
       if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') setManual((manual !== null ? manual : x) - step, true);
       else if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') setManual((manual !== null ? manual : x) + step, true);
@@ -509,6 +532,27 @@
   fitType();
   refreshAnchors();
   x = reduced.matches ? currentTarget() : 50;
+  /* arm the invitation: 600ms after load, only at the top of the sheet,
+     once per session; the spring does the travelling, handle included */
+  if (!reduced.matches && window.scrollY < 40) {
+    var seen = false;
+    try { seen = sessionStorage.getItem('hub-seam-invite') === '1'; } catch (e) {}
+    if (!seen) {
+      try { sessionStorage.setItem('hub-seam-invite', '1'); } catch (e) {}
+      /* arm 600ms after load so the poster (and its type) has settled;
+         arming at parse time can spend the breath behind font swap */
+      var armInvite = function () {
+        setTimeout(function () {
+          if (inviteDone || manual !== null || pointerRaw !== null || dragging ||
+              window.scrollY >= 40 || reduced.matches) return;
+          inviteStart = performance.now();
+          wake();
+        }, 600);
+      };
+      if (document.readyState === 'complete') armInvite();
+      else window.addEventListener('load', armInvite, { once: true });
+    } else inviteDone = true;
+  } else inviteDone = true;
   pointerLag = x;
   paint();
   wake();

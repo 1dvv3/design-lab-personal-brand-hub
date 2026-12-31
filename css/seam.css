@@ -213,3 +213,146 @@ html[data-active-chapter="top"] .top-edge .brand{opacity:0;pointer-events:none}
 @media (max-width:720px){
   .email-line .em,.email-line .copy-email{display:block;width:100%;text-align:left}
 }
+
+/* ================= v4 comprehension: interaction layer (builder B) =================
+   Same poster, same seam. Fixes: dual-copy overlays never eat clicks,
+   handle is a real touch target inside the fold, corners teach the two
+   halves and answer the seam, nav shows where you are, toast can act. */
+
+/* dual-copy overlays are ink, not hit targets — the warm half of the
+   closing email was unclickable because .em-warm intercepted the button */
+.em-warm,.em-ghost,.wm-warm,.wm-ghost,.os-warm,.fig-warm,.fig-cold,.fig-ghost{
+  pointer-events:none;
+}
+.copy-email{position:relative;z-index:2;cursor:pointer}
+
+/* handle: >=44x64, touch-drag without scrolling the sheet, grab cursors */
+.seam-handle{
+  width:46px;height:64px;min-width:44px;min-height:64px;
+  touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;
+}
+.seam-handle[data-dragging="true"]{cursor:grabbing}
+.chapter-open .seam-handle{height:64px;bottom:1rem}
+
+/* corners: the two halves speaking. Descriptor sentence over an
+   underlined-at-rest action; whole block is the link, 44px+ target.
+   Opacity is driven from the seam paint loop (--corner-*-o): the
+   widened half at full ink, the narrowed half eased back. */
+.corner{
+  display:block;max-width:min(25rem,38vw);min-height:44px;
+  bottom:1.2rem;padding:.4rem 0;background:none;
+}
+.corner-warm{opacity:var(--corner-warm-o,1)}
+.corner-cold{opacity:var(--corner-cold-o,1);text-align:right}
+.corner .corner-desc{
+  display:block;text-transform:none;letter-spacing:0;font-weight:500;
+  font-stretch:100%;font-size:clamp(.98rem,1.35vw,1.18rem);line-height:1.35;
+  margin-bottom:.55rem;
+}
+
+.corner .corner-action,.corner strong{
+  display:inline-block;font-weight:700;text-transform:uppercase;
+  background:linear-gradient(currentColor,currentColor) left bottom/100% 2px no-repeat;
+  padding-bottom:.18rem;
+}
+.corner:hover .corner-action,.corner:focus-visible .corner-action,
+.corner:hover strong,.corner:focus-visible strong{
+  background-image:linear-gradient(var(--accent,#9a4a1f),var(--accent,#9a4a1f));
+}
+/* room for the corner blocks under the opening sentence */
+.chapter-open{padding-bottom:8.6rem}
+
+/* nav active chapter: underline doubles as progress (seam.js sets
+   html[data-active-chapter] from the chapter under the viewport centre) */
+html[data-active-chapter="bench"] .top-edge nav a[href="#bench"],
+html[data-active-chapter="ledger"] .top-edge nav a[href="#ledger"],
+html[data-active-chapter="letter"] .top-edge nav a[href="#letter"],
+html[data-active-chapter="closing"] .top-edge nav a[href="#closing"],
+html[data-active-chapter="receipt"] .top-edge .receipt-link{
+  background-size:100% 2px;
+}
+
+/* toast with an action is a real, clickable thing */
+.toast.has-action{pointer-events:auto}
+.toast .toast-action{
+  color:var(--accent,#9a4a1f);font-weight:700;white-space:nowrap;
+  text-decoration:underline;text-underline-offset:3px;padding:.35rem 0;
+}
+
+/* header cart count pulse on add */
+@keyframes count-pulse{0%{transform:scale(1)}35%{transform:scale(1.45)}100%{transform:scale(1)}}
+[data-cart-count].count-pulse{animation:count-pulse .55s var(--ease,ease)}
+
+/* published essay titles: underline draws on hover/focus (poster rule) */
+a.essay-entry .essay-title{
+  background:linear-gradient(var(--accent,#9a4a1f),var(--accent,#9a4a1f)) left bottom/0 3px no-repeat;
+  transition:background-size .45s var(--ease,ease);
+  padding-bottom:.08em;
+}
+a.essay-entry:hover .essay-title,a.essay-entry:focus-visible .essay-title{background-size:100% 3px}
+/* unfinished essays are previews, not links: no pointer affordance */
+.essay-unfinished{cursor:default}
+
+/* C7 imagery re-aim: bench minority drops the repeated hero figure
+   (she is the hero; repeating her argues "illustrator"), notebook
+   stays and sticks; verso radios shrink so the lede leads */
+.minority-bench .cutout-a{display:none}
+.minority-bench .cutout-b{position:sticky;top:18vh;margin-top:18vh}
+.minority-verso .cutout-a{width:min(52%,13rem)}
+.minority-verso .cutout-b{width:min(42%,10.5rem)}
+
+/* ask-actions + receipt empty-state links read as actions at rest */
+.ask-action{
+  font-weight:650;text-decoration:underline;text-underline-offset:3px;
+  text-decoration-thickness:2px;min-height:44px;
+}
+
+
+@media (max-width:720px){
+  .chapter-open{padding-bottom:9.4rem}
+  .chapter-open .seam-handle{height:64px;bottom:.9rem;width:44px}
+  .corner{max-width:40vw;bottom:.9rem;font-size:.82rem}
+  .corner .corner-desc{font-size:.84rem;line-height:1.3}
+  /* six nav words, one row, 44px targets kept */
+  .top-edge{gap:.6rem;padding:0 .8rem}
+  .top-edge nav{gap:.6rem;font-size:.84rem}
+  .top-edge nav a,.receipt-link{min-height:44px}
+  .receipt-link{font-size:.84rem}
+}
+@media (max-width:380px){
+  /* at 320 the Letter word drops (it sits one scroll above Contact)
+     rather than shrinking targets */
+  .top-edge nav a[href="#letter"]{display:none}
+  .top-edge nav{gap:.7rem;font-size:.84rem}
+  .corner{max-width:41vw}
+}
+@media (prefers-reduced-motion:reduce){
+  [data-cart-count].count-pulse{animation:none}
+  a.essay-entry .essay-title{transition:none}
+}
+
+/* v4 hero fit: corner blocks + handle must sit inside the first
+   viewport on desktop too — the 12vh wordmark margin (style.css fix
+   batch 4) plus the corner room pushed them below the fold */
+@media (min-width:721px){
+  .chapter-open .wordmark{margin-top:0}
+  .chapter-open{padding-top:.5rem}
+}
+@media (max-width:720px){
+  /* authored headline breaks must not re-wrap in the 86% column */
+  #bench-h{font-size:10vw}
+  #closing-h{font-size:8.3vw}
+  #receipt-h{font-size:8.5vw}
+}
+
+/* email hit area: the cold copy is the button, and its clip-path was
+   clipping hit-testing too — the warm half stayed dead even with the
+   overlay pointer-events:none. Unclip the button and let the warm
+   copy (pointer-events:none, above it) paint the warm half instead:
+   identical pixels, whole address clickable. */
+.email-line .em-cold{clip-path:none}
+.email-line .em-warm{z-index:1}
+.email-line .em-ghost{z-index:2}
+.copy-email{display:block;width:100%;z-index:0}
+/* ghost stays on the warm side so the cold half keeps its clean ink */
+.email-line .em-ghost{clip-path:inset(0 calc(100% - var(--clip,var(--seam,50%))) 0 0);z-index:1}

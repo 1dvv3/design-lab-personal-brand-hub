@@ -17,14 +17,34 @@
   } catch (e) {}
   delete document.documentElement.dataset.persona; /* v1 skin attribute, if a cached page set it */
 
-  /* ---------- toast ---------- */
+  /* ---------- toast (v4: optionally carries one real action link) ---------- */
   var toastEl = $('#toast'), toastTimer = null;
-  function toast(msg) {
+  function dismissToast() {
     if (!toastEl) return;
-    toastEl.textContent = msg;
+    toastEl.classList.remove('show');
+    toastEl.classList.remove('has-action');
+    clearTimeout(toastTimer);
+  }
+  function toast(msg, action) {
+    if (!toastEl) return;
+    toastEl.textContent = '';
+    toastEl.appendChild(document.createTextNode(msg));
+    if (action && action.href) {
+      toastEl.appendChild(document.createTextNode(' '));
+      var a = document.createElement('a');
+      a.className = 'toast-action';
+      a.href = action.href;
+      a.textContent = action.label || 'See it \u2197';
+      a.addEventListener('click', dismissToast);
+      toastEl.appendChild(a);
+      toastEl.classList.add('has-action');
+    } else {
+      toastEl.classList.remove('has-action');
+    }
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+    /* an actionable toast stays long enough to be read and used */
+    toastTimer = setTimeout(dismissToast, action ? 6000 : 3200);
   }
   window.HubToast = toast;
 
@@ -117,7 +137,15 @@
       var id = btn.getAttribute('data-add');
       setQty(id, (cart[id] || 0) + 1);
       var p = products.filter(function (x) { return x.id === id; })[0];
-      toast('On the receipt: ' + (p ? p.name : id) + '.');
+      toast('On the receipt: ' + (p ? p.name : id) + '.',
+        { href: '#receipt', label: 'See the receipt \u2197' });
+      /* header count pulses so the eye connects button -> header -> cart */
+      $$('[data-cart-count]').forEach(function (el) {
+        el.classList.remove('count-pulse');
+        void el.offsetWidth; /* restart the animation */
+        el.classList.add('count-pulse');
+        setTimeout(function () { el.classList.remove('count-pulse'); }, 700);
+      });
     });
   });
 
@@ -285,6 +313,37 @@
       entry.addEventListener('focus', swap);
     });
   }
+
+  /* ---------- v4: unfinished essays are previews, not dead tab stops ---------- */
+  $$('.essay-unfinished').forEach(function (el) { el.removeAttribute('tabindex'); });
+
+  /* ---------- v4: "Ask me about X" prefills the contact letter ---------- */
+  function prefillAsk(topic) {
+    var msg = $('#cMessage');
+    if (!msg || !topic) return;
+    /* accept either a topic ("Fieldlog") or a ready prefix ("About Fieldlog: ") */
+    var prefix = /^About .+:\s*$/.test(topic) ? topic.replace(/\s*$/, ' ') : 'About ' + topic + ': ';
+    if (msg.value.indexOf(prefix) !== 0) {
+      msg.value = prefix + msg.value.replace(/^About [^:]+:\s*/, '');
+    }
+    msg.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  $$('[data-ask],[data-prefill],a.ask-action,a.ask').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var topic = el.getAttribute('data-ask') || el.getAttribute('data-prefill') || '';
+      prefillAsk(topic);
+      /* land in the letter ready to type, after the anchor scroll */
+      setTimeout(function () {
+        var msg = $('#cMessage');
+        if (msg) { msg.focus({ preventScroll: true }); }
+      }, 650);
+    });
+  });
+  /* also honour ?about=Fieldlog#closing style links */
+  try {
+    var about = new URLSearchParams(window.location.search).get('about');
+    if (about) prefillAsk(about);
+  } catch (e) {}
 
   requestAnimationFrame(function () {
     requestAnimationFrame(function () { document.body.classList.add('ready'); });
