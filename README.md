@@ -1,4 +1,4 @@
-# June Hartley: personal brand hub (v2)
+# June Hartley: personal brand hub (v3)
 
 One fictional person, one poster sheet, two inks. The whole hub is a single
 vertical diptych: warm ink for the stories, cold ink for the systems, divided
@@ -25,7 +25,7 @@ python3 -m http.server 8000
 ```
 
 No build step, no dependencies to install. The only network dependency is
-Google Fonts (Archivo + Newsreader, both free); the site stays readable if
+Google Fonts (Archivo + Fraunces + Newsreader, both free); the site stays readable if
 fonts fail to load.
 
 ## The seam

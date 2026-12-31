@@ -1,5 +1,5 @@
 ---
-name: June Hartley, personal brand hub (v2)
+name: June Hartley, personal brand hub (v3)
 description: One person, one poster sheet, two inks. A single diptych divided by a sliding seam — warm ink for the stories, cold ink for the systems. No personas, no switcher, no alternate skin. Accent (burnt sienna) jobs only: seam handle, focus ring, selection, one primary action per panel.
 colors:
   warm-field: "#e7cfac"
@@ -17,12 +17,13 @@ colors:
   accent: "#9a4a1f"
   cross-warm: "#7c3512"
 typography:
-  cold-voice: {fontFamily: "Archivo (variable wdth/wght)", note: "systems — wordmark and cold chapter lines expanded 125%, uppercase for the name; body/facts/prices regular, tabular numerals for money"}
-  warm-voice: {fontFamily: "Newsreader (variable opsz)", note: "stories — essay titles, deks, ledes, cross-ink result sentences; italic is a whole-sentence voice, never an accent word"}
+  cold-voice: {fontFamily: "Archivo (variable wdth/wght)", note: "systems — justified JUNE/HARTLEY block and cold chapter nouns at 800/125, 9vw poster scale; tabular numerals for money"}
+  warm-display: {fontFamily: "Fraunces (variable opsz/SOFT/WONK)", note: "stories display — warm chapter nouns, essay titles, ledes, cross-ink sentences at WONK 1; leaning bulbous alternates are June's personality"}
+  warm-body: {fontFamily: "Newsreader (variable opsz)", note: "reading voice — prose and essay body only"}
 rounded: {media: "0px", handle: "50% ellipse", control: "0px"}
 ---
 
-# Design — v2, one poster
+# Design — v3, one poster
 
 ## Overview
 Experience mode. The artefact is a person. The hub is one vertical poster
@@ -98,3 +99,18 @@ No switchers or alternate skins. No eyebrow labels, tags, chips or badges.
 No left-aligned one-liner hero with a small note under it. No cards, no
 equal-weight grids, no uniform fade-up reveals. No second signature
 moment — the seam is the site.
+
+## V3 changes (poster panels)
+Every chapter is a poster panel again: band-words deleted, chapter nouns at
+9vw (Fraunces WONK warm / Archivo 800 cold, "the" tucked italic), minority
+fields carry cut-out imagery and the ledger's sticky essay plate instead of
+blank ink. The name is a justified two-line block (JUNE / HARTLEY flush left
+and right on every viewport, fitted by wdth + size), reprised at the foot.
+Bench plates stick and stack; the receipt slip sticks centred on the seam
+with text qty controls and the toast moved under the header, off checkout.
+Sentence-form focus is a thickened underline, never a box; placeholders meet
+contrast. Mobile: one-row header, reading column 86% (minority strip is ink
+edge only), headings re-composed on one line, 44px targets. Grain lives in
+the chapter fields, not as a film over text. Seam physics (chapter-hold so
+it never crosses reading text, rubber-band extremes, misregistration,
+overprint strip) live in `js/seam.js` / `css/seam.css`.

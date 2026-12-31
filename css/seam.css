@@ -1,13 +1,14 @@
-/* Seam layer (hard-stuff): velocity shadow, sheet flex, plate counter-shift,
-   handle disc, receipt qty controls, form error ink. Loaded by js/seam.js
-   after css/style.css; layout owns everything else. Vars written by seam.js:
-   --seam (per chapter, %), --seam-shadow (px), --seam-flex, --scene-shift (px). */
+/* Seam layer v3 (hard-stuff builder B): hero figure/wordmark systems,
+   print truth (misregistration ghost, multiply overprint strip), handle,
+   parallax/catch, duotone plates. Linked after css/style.css in <head>
+   (no-JS poster still composed) and re-injected by js/seam.js if missing.
+   Vars written by seam.js: --seam % per chapter, --clip % per clipped
+   element (seam converted into the element's own box), --seam-vel,
+   --misreg px, --overprint px, --seam-shadow px, --py px parallax. */
 
 /* Reading columns hold the chapter's composed width (--seam-target) while
-   the seam paint, line, band word, plate and wordmark move live. If the
-   column tracked the live seam, text would rewrap mid-scroll and chapter
-   heights would feed back into the scroll choreography (verified: ledger
-   seam stalled at 53 instead of 68). The sheet slides under the text. */
+   the seam paint/line/plates move live; if the column tracked the live
+   seam, text would rewrap mid-scroll and feed back into choreography. */
 @media (min-width:721px){
   .chapter-warm .chapter-inner{
     width:min(42rem,calc(var(--seam-target,50%) - var(--gutter) - 3vw));
@@ -18,29 +19,78 @@
   }
 }
 
-/* seam casts a shadow onto the cold side; width follows seam velocity,
-   settling to the layout hairline at rest */
+/* ---------- print truth: overprint strip + velocity shadow ---------- */
+/* Where the two riso inks overlap a third, darker colour prints. The strip
+   is centred on the seam, multiply-blended, and breathes wider with speed. */
 .chapter .seam-line{
   box-shadow:calc(var(--seam-shadow,6px)) 0 16px -6px rgba(29,48,64,.5);
 }
 .chapter-deep .seam-line{
   box-shadow:calc(var(--seam-shadow,6px)) 0 16px -6px rgba(0,0,0,.55);
 }
-
-/* the sheet flexes a touch while the seam moves, flat and crisp at rest.
-   Origin on the seam so dual-copy wordmark/email re-ink without drifting. */
-[data-seam-clip]{
-  transform-origin:var(--seam,50%) 50%;
-  transform:scaleX(var(--seam-flex,1));
+.seam-line::after{
+  content:"";position:absolute;top:0;bottom:0;left:50%;
+  width:var(--overprint,9px);transform:translateX(-50%);
+  background:#2a1c10;opacity:.12;mix-blend-mode:multiply;pointer-events:none;
 }
+.chapter-deep .seam-line::after{background:#000;opacity:.14}
 
-/* poster plate counter-translates against seam velocity (two printed
-   sheets sliding), settling back to centred on the seam */
-.plate-poster{
-  transform:translateX(calc(-50% + var(--scene-shift,0px)));
+/* ---------- dual-copy clipping in element-local percent ---------- */
+/* --clip is the seam converted into each element's own box by seam.js;
+   the 50% defaults are exact for the centred rest composition (no-JS). */
+.chapter-open,.chapter-closing{--clip:50%}
+.wm-warm,.os-warm,.em-warm,.fig-warm{
+  clip-path:inset(0 calc(100% - var(--clip,var(--seam,50%))) 0 0);
 }
+.wm-cold,.os-cold,.em-cold,.fig-cold{
+  clip-path:inset(0 0 0 var(--clip,var(--seam,50%)));
+}
+/* misregistration ghost: opposite-ink copy offset by --misreg (1px at rest,
+   following seam velocity in motion), never over body text */
+.wm-ghost,.em-ghost{
+  position:absolute;inset:0;pointer-events:none;
+  transform:translate(var(--misreg,1px),1px);
+}
+.wordmark .wm-ghost{color:var(--cold-sat);opacity:.32;z-index:0}
+.reprise .wm-ghost{color:var(--warm-sat);opacity:.3;z-index:0}
+.email-line{position:relative}
+.email-line .em-ghost{color:var(--warm-sat);opacity:.28;text-align:center}
 
-/* oval handle: inset disc grows on hover/focus, drag state holds it open */
+/* ---------- hero: cut-out figure straddling the seam ---------- */
+.figure-june{
+  position:absolute;z-index:1;left:50%;top:.5vh;margin:0;
+  height:min(70svh,44rem);aspect-ratio:396/1011;pointer-events:none;
+  transform:translateX(-50%);
+  translate:0 var(--py,0px);
+}
+.figure-june .fig{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;
+}
+.figure-june .fig-ghost{
+  opacity:.3;transform:translate(var(--misreg,1px),1px);
+}
+.wordmark{position:relative;z-index:2;margin-top:15vh}
+.chapter-open{padding-bottom:4.6rem}
+.opening-sentence{width:min(74rem,94vw);font-size:clamp(1.3rem,2.3vw,2.1rem)}
+/* handle sits in the poster foot row, clear of the sentence */
+.chapter-open .seam-handle{top:auto;bottom:1rem}
+.opening-sentence{z-index:2}
+/* justified name: flex letters, flush left AND right edges; per-letter
+   wdth breathing (seam.js) is absorbed by the gaps, edges never move */
+.wm-line{display:flex;justify-content:space-between}
+.wm-line [data-letter]{display:inline-block}
+.wordmark .wm-warm,.wordmark .wm-cold{position:relative;z-index:1}
+.wordmark .wm-warm{position:absolute;inset:0}
+.reprise .wm-warm{position:absolute;inset:0}
+.reprise{position:relative}
+
+/* header: brand steps aside while the poster-size name is on screen;
+   nav ink is synced per side by seam.js */
+.top-edge .brand{transition:opacity .4s ease}
+html[data-active-chapter="top"] .top-edge .brand{opacity:0;pointer-events:none}
+.top-edge a{transition:color .35s ease,background-size .45s var(--ease,ease),opacity .4s ease}
+
+/* ---------- handle: paper disc, sienna ring, hairline chevrons ---------- */
 .seam-handle{overflow:hidden;isolation:isolate}
 .seam-handle::before{
   content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;
@@ -48,9 +98,26 @@
   transform:scale(.25);opacity:0;
   transition:transform .5s cubic-bezier(.25,.74,.22,.99),opacity .3s;
 }
+.seam-handle:hover,.seam-handle:focus-visible,
+.seam-handle[data-dragging="true"]{color:var(--slip,#f6f1e2)}
 .seam-handle:hover::before,.seam-handle:focus-visible::before,
 .seam-handle[data-dragging="true"]::before{transform:scale(1.05);opacity:1}
 .seam-handle[data-dragging="true"]{cursor:grabbing}
+.seam-handle svg{display:block}
+
+/* ---------- plates: duotone print treatment + parallax ---------- */
+.plate img{filter:saturate(.88) contrast(1.04)}
+.work .plate img,.plate-verso img,.ledger-plate img{
+  transform:scale(1.07);translate:0 var(--py,0px);
+}
+.plate:not(.plate-object)::after{
+  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(90deg,rgba(196,106,53,.16),rgba(94,132,163,.16));
+  mix-blend-mode:overlay;opacity:.55;
+}
+/* cut-outs float: contact shadow, lagged lift on hover (objects) */
+.cutout{translate:0 var(--py,0px)}
+.object .plate-object img{will-change:transform}
 
 /* scene SVG recoloured per half (contract for any inline scene use) */
 [data-scene-ink="warm"]{
@@ -97,11 +164,52 @@
   border-bottom-color:#f2b28c;color:#f2b28c;
 }
 
+@media (max-width:720px){
+  .figure-june{height:min(56svh,30rem);top:1vh}
+  .wordmark{margin-top:26vh}
+  .opening-sentence{font-size:1.22rem}
+  .chapter-open .seam-handle{bottom:.8rem}
+}
 @media (prefers-reduced-motion:reduce){
-  [data-seam-clip]{transform:none}
-  .plate-poster{transform:translateX(-50%)}
   .seam-handle::before{transition:none}
+  .figure-june,.cutout,.work .plate img,.plate-verso img,.ledger-plate img{translate:none}
+  .top-edge a,.top-edge .brand{transition:none}
 }
 @media print{
-  .seam-handle{display:none}
+  .seam-handle,.wm-ghost,.em-ghost,.fig-ghost{display:none}
+}
+
+/* v3 final-ship fixes: poster-scale name in one viewport, handle in the
+   foot row (not below the fold), anchors clear the sticky header,
+   minority figure sticks through the tall bench, toast off the heading */
+.chapter{scroll-margin-top:var(--header-h,56px)}
+.wordmark{width:min(var(--measure,96vw),158vh);margin-top:7vh}
+.chapter-open{padding-bottom:4.4rem}
+.chapter-open .seam-handle{bottom:4.9rem}
+.minority-bench .cutout-a{position:sticky;top:12vh;margin-top:12vh}
+.minority-margins .cutout-a,.minority-letter .cutout-a{position:sticky;top:22vh;margin-top:22vh}
+.toast{top:auto;bottom:1.4rem;left:var(--gutter);transform:translateY(260%);text-align:left}
+.toast.show{transform:translateY(0)}
+@media (max-width:720px){
+  .wordmark{width:min(var(--measure,94vw),158vh);margin-top:26vh}
+  .chapter-open .seam-handle{bottom:.8rem}
+  .email-line,.email-line .em-ghost{text-align:left}
+  .toast{top:calc(var(--header-h) + 12px);bottom:auto;left:50%;transform:translate(-50%,-260%);text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+}
+/* overflow:clip keeps the sheet edges without creating a scroll
+   container, so sticky stages (bench figure, ledger plate, receipt
+   slip) actually stick; hero foot row: handle between the corners */
+.chapter{overflow:clip}
+.wordmark{margin-top:2vh}
+.chapter-open{padding-bottom:3.4rem}
+.chapter-open .seam-handle{bottom:.9rem}
+@media (max-width:720px){
+  .wordmark{margin-top:26vh}
+  .chapter-open .seam-handle{bottom:.8rem}
+}
+.chapter-open .seam-handle{height:54px;bottom:.7rem}
+@media (max-width:720px){.chapter-open .seam-handle{height:54px;bottom:.8rem}}
+@media (max-width:720px){
+  .email-line .em,.email-line .copy-email{display:block;width:100%;text-align:left}
 }

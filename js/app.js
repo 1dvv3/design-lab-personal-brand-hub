@@ -259,6 +259,33 @@
     onScroll();
   }
 
+
+  /* ---------- v3: ledger sticky plate swap ---------- */
+  var ledgerImg = $('#ledgerPlateImg');
+  if (ledgerImg) {
+    var ledgerFig = ledgerImg.closest('.ledger-plate');
+    $$('.essay-entry[data-plate-src]').forEach(function (entry) {
+      function swap() {
+        var src = entry.getAttribute('data-plate-src');
+        if (!src || ledgerImg.getAttribute('src') === src) return;
+        if (ledgerFig) ledgerFig.classList.add('swap');
+        var pre = new Image();
+        pre.onload = function () {
+          ledgerImg.src = src;
+          if (ledgerFig) ledgerFig.classList.remove('swap');
+        };
+        pre.onerror = function () {
+          /* unfinished plate may not exist yet: hand-ruled blank via essay plate */
+          ledgerImg.src = 'assets/essay-quiet.webp';
+          if (ledgerFig) ledgerFig.classList.remove('swap');
+        };
+        pre.src = src;
+      }
+      entry.addEventListener('mouseenter', swap);
+      entry.addEventListener('focus', swap);
+    });
+  }
+
   requestAnimationFrame(function () {
     requestAnimationFrame(function () { document.body.classList.add('ready'); });
   });

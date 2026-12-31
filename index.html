@@ -6,11 +6,17 @@
 <title>June Hartley — tools by day, essays by early morning</title>
 <meta name="description" content="June Hartley designs tools for field crews in Fremantle and writes essays about attention, maintenance and the objects we keep. One poster, two inks: stories warm, systems cold.">
 <meta name="theme-color" content="#e7cfac">
+<meta name="design-lab" content="v3">
+<meta property="og:title" content="June Hartley — tools by day, essays by early morning">
+<meta property="og:description" content="One poster, two inks: stories warm, systems cold.">
+<meta property="og:image" content="https://1dvv3.github.io/design-lab-personal-brand-hub/assets/og-plate.png">
+<meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..800;1,62..125,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=Fraunces:SOFT,WONK,ital,opsz,wght@0..100,0..1,0,9..144,400..800;0..100,0..1,1,9..144,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/seam.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the poster</a>
@@ -47,37 +53,45 @@
 <section class="chapter chapter-open" id="top" data-chapter="open" data-ink="split" data-seam="50" style="--seam-target:50%" aria-labelledby="name">
   <div class="seam-line" aria-hidden="true"></div>
 
-  <figure class="plate plate-poster" data-plate="poster">
-    <img src="assets/plate-poster.webp" alt="June Hartley in two inks: a figure before a low sun over hills, warm on one side of the seam, cold on the other" onerror="this.remove()">
-    <span class="plate-word" aria-hidden="true">June</span>
+  <figure class="figure-june" data-seam-clip aria-label="June Hartley in two inks: a figure in profile before a sun disc, warm on one side of the seam, cold on the other">
+    <img class="fig fig-ghost" src="assets/figure-june-cold.png" alt="" aria-hidden="true" onerror="this.remove()">
+    <img class="fig fig-warm" src="assets/figure-june-warm.png" alt="" onerror="this.onerror=null;this.src='assets/figure-june-cutout.png'">
+    <img class="fig fig-cold" src="assets/figure-june-cold.png" alt="" aria-hidden="true" onerror="this.remove()">
   </figure>
 
-  <h1 class="wordmark" id="name" data-seam-clip>
-    <span class="wm wm-warm" aria-hidden="true"><span class="wm-line">June</span> <span class="wm-line">Hartley</span></span>
-    <span class="wm wm-cold"><span class="wm-line">June</span> <span class="wm-line">Hartley</span></span>
+  <h1 class="wordmark" id="name" data-seam-clip aria-label="June Hartley">
+    <span class="wm wm-ghost" aria-hidden="true"><span class="wm-line" data-fit="wm-june"><span data-letter>J</span><span data-letter>U</span><span data-letter>N</span><span data-letter>E</span></span><span class="wm-line" data-fit="wm-hartley"><span data-letter>H</span><span data-letter>A</span><span data-letter>R</span><span data-letter>T</span><span data-letter>L</span><span data-letter>E</span><span data-letter>Y</span></span></span>
+    <span class="wm wm-warm" aria-hidden="true"><span class="wm-line" data-fit="wm-june"><span data-letter>J</span><span data-letter>U</span><span data-letter>N</span><span data-letter>E</span></span><span class="wm-line" data-fit="wm-hartley"><span data-letter>H</span><span data-letter>A</span><span data-letter>R</span><span data-letter>T</span><span data-letter>L</span><span data-letter>E</span><span data-letter>Y</span></span></span>
+    <span class="wm wm-cold" aria-hidden="true"><span class="wm-line" data-fit="wm-june"><span data-letter>J</span><span data-letter>U</span><span data-letter>N</span><span data-letter>E</span></span><span class="wm-line" data-fit="wm-hartley"><span data-letter>H</span><span data-letter>A</span><span data-letter>R</span><span data-letter>T</span><span data-letter>L</span><span data-letter>E</span><span data-letter>Y</span></span></span>
   </h1>
 
-  <p class="opening-sentence">I design tools people can put down, and write about what attention costs.</p>
+  <p class="opening-sentence" data-seam-clip><span class="os os-warm" aria-hidden="true">I design tools people can put down, and write about what attention costs.</span><span class="os os-cold">I design tools people can put down, and write about what attention costs.</span></p>
 
-  <button type="button" class="seam-handle" data-seam-handle role="slider" aria-label="Move the seam between stories and systems" aria-valuemin="32" aria-valuemax="68" aria-valuenow="50" aria-orientation="horizontal"><span aria-hidden="true">&#8596;</span></button>
+  <button type="button" class="seam-handle" data-seam-handle role="slider" aria-label="Move the seam between stories and systems" aria-valuemin="32" aria-valuemax="68" aria-valuenow="50" aria-orientation="horizontal"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5 3 12l5 7M16 5l5 7-5 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
 
-  <a class="corner corner-warm" href="#ledger">Read the essays</a>
-  <a class="corner corner-cold" href="#bench">See the work</a>
+  <a class="corner corner-warm" href="#ledger">Read the essays <span aria-hidden="true">&#8599;</span></a>
+  <a class="corner corner-cold" href="#bench">See the work <span aria-hidden="true">&#8599;</span></a>
 </section>
 
 <!-- ============ THE VERSO · seam 60, warm ============ -->
 <section class="chapter chapter-warm" id="verso" data-chapter="verso" data-ink="warm" data-seam="60" style="--seam-target:60%" aria-labelledby="verso-h">
   <div class="seam-line" aria-hidden="true"></div>
-  <p class="band-word" aria-hidden="true">verso</p>
   <div class="chapter-inner">
-    <h2 class="chapter-line" id="verso-h">The verso</h2>
+    <h2 class="chapter-line" id="verso-h"><span class="the">the</span> <span class="noun">Verso</span></h2>
     <p class="lede-warm">By day I lead product design for a small tools company. By early morning I write essays about attention, maintenance and the objects we keep.</p>
     <p class="prose">Design work taught me that every interface is an argument about what deserves your time. Writing is where I check whether I believe my own arguments. Both answer to the same calendar.</p>
     <p class="prose">I live in a weatherboard house with a leaking gutter I keep meaning to fix, a shelf of repaired radios, and a rule that no screen comes to the breakfast table.</p>
     <figure class="plate plate-verso" data-plate="verso">
-      <img src="assets/plate-verso.webp" alt="June's workbench: a repaired shortwave receiver, ledger notebook and tools on a scarred wooden table" onerror="this.remove()">
+      <img src="assets/plate-verso-portrait.webp" onerror="this.onerror=null;this.src='assets/plate-verso.webp'" alt="June at the window of her workroom, repaired radios on the shelf">
       <span class="plate-word" aria-hidden="true">1978</span>
     </figure>
+  </div>
+  <aside class="minority minority-verso" aria-hidden="true">
+    <img class="cutout cutout-a" src="assets/cutout-receiver.png" alt="" onerror="this.onerror=null;this.src='assets/plate-verso.webp'">
+    <img class="cutout cutout-b" src="assets/cutout-radio.png" alt="" onerror="this.remove()">
+    <img class="cutout cutout-c" src="assets/cutout-ledger-notebook.png" alt="" onerror="this.remove()">
+  </aside>
+  <div class="chapter-inner chapter-inner-cont">
     <p class="fact-line">Fremantle, Western Australia. Principal product designer, tools for field crews. One advisory slot from March. Currently rebuilding a 1978 shortwave receiver, badly.</p>
   </div>
 </section>
@@ -85,10 +99,12 @@
 <!-- ============ THE BENCH · seam 34, cold · shop objects interleaved ============ -->
 <section class="chapter chapter-cold" id="bench" data-chapter="bench" data-ink="cold" data-seam="34" style="--seam-target:34%" aria-labelledby="bench-h">
   <div class="seam-line" aria-hidden="true"></div>
-  <p class="band-word" aria-hidden="true">bench</p>
+  <aside class="minority minority-bench" aria-hidden="true">
+    <img class="cutout cutout-a" src="assets/figure-june-cutout.png" alt="" onerror="this.remove()">
+    <img class="cutout cutout-b" src="assets/cutout-ledger-notebook.png" alt="" onerror="this.remove()">
+  </aside>
   <div class="chapter-inner">
-    <h2 class="chapter-line chapter-line-cold" id="bench-h">The bench</h2>
-    <p class="bench-intro">Three things that shipped and still hold up.</p>
+    <h2 class="chapter-line chapter-line-cold" id="bench-h"><span class="the">the</span> <span class="noun">Bench</span></h2>
 
     <article class="work work-large">
       <figure class="plate plate-fieldlog" data-plate="fieldlog">
@@ -102,9 +118,10 @@
 
     <article class="object" data-id="ledger" data-name="Attention Ledger notebook" data-price="2400">
       <figure class="plate plate-object" data-plate="object-ledger">
-        <img src="assets/object-ledger.webp" alt="The Attention Ledger notebook, A5, ledger-ruled pages open on a desk" onerror="this.remove()">
+        <img class="object-img" src="assets/object-ledger-cutout.png" onerror="this.onerror=null;this.src='assets/object-ledger.webp'" alt="The Attention Ledger notebook, A5, ledger-ruled pages open on a desk">
         <span class="plate-word" aria-hidden="true">$24</span>
       </figure>
+      <p class="price-poster" aria-hidden="true">$24</p>
       <div class="object-copy">
         <h3>Attention Ledger notebook</h3>
         <p>A5, 96 pages of ledger-ruled paper for keeping books on your own attention. Lay-flat binding, no motivational quotes. <span class="price">$24.00</span></p>
@@ -124,9 +141,10 @@
 
     <article class="object object-flip" data-id="print" data-name="Two Halves risograph print" data-price="4500">
       <figure class="plate plate-object" data-plate="object-print">
-        <img src="assets/object-print.webp" alt="Two Halves risograph print: the warm and cold halves of this poster in two inks on recycled stock" onerror="this.remove()">
+        <img class="object-img" src="assets/object-print-cutout.png" onerror="this.onerror=null;this.src='assets/object-print.webp'" alt="Two Halves risograph print: the warm and cold halves of this poster in two inks on recycled stock">
         <span class="plate-word" aria-hidden="true">$45</span>
       </figure>
+      <p class="price-poster" aria-hidden="true">$45</p>
       <div class="object-copy">
         <h3>Two Halves risograph print</h3>
         <p>The warm and cold halves from the top of this sheet, printed in two inks on recycled stock. A3, edition of 100. <span class="price">$45.00</span></p>
@@ -149,33 +167,38 @@
 <!-- ============ THE LEDGER · seam 68, warm ============ -->
 <section class="chapter chapter-warm" id="ledger" data-chapter="ledger" data-ink="warm" data-seam="68" style="--seam-target:68%" aria-labelledby="ledger-h">
   <div class="seam-line" aria-hidden="true"></div>
-  <p class="band-word" aria-hidden="true">ledger</p>
   <div class="chapter-inner">
-    <h2 class="chapter-line" id="ledger-h">The ledger</h2>
+    <h2 class="chapter-line" id="ledger-h"><span class="the">the</span> <span class="noun">Ledger</span></h2>
 
-    <a class="essay-entry" href="essays/attention-ledger.html" data-seam-lean>
+    <a class="essay-entry" href="essays/attention-ledger.html" data-seam-lean data-plate-src="assets/essay-attention.webp">
       <span class="essay-title">The attention ledger</span>
       <span class="essay-dek">Every app keeps books on you. What happens when you keep books back, on paper, for one month — November 2026, eight minutes.</span>
     </a>
-    <a class="essay-entry" href="essays/quiet-interfaces.html" data-seam-lean>
+    <a class="essay-entry" href="essays/quiet-interfaces.html" data-seam-lean data-plate-src="assets/essay-quiet.webp">
       <span class="essay-title">Quiet interfaces, loud consequences</span>
       <span class="essay-dek">The most respectful software I use barely speaks. The least respectful never stops. Notes from both ends — September 2026, six minutes.</span>
     </a>
-    <div class="essay-entry essay-unfinished">
+    <div class="essay-entry essay-unfinished" data-plate-src="assets/plate-unfinished.webp" tabindex="0">
       <span class="essay-title">In praise of the repair manual</span>
-      <span class="essay-dek">A good manual assumes you are competent and tired. Most software assumes the opposite.</span>
+      <svg class="hand-rule" viewBox="0 0 300 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 60 2, 120 7, 180 4 S 280 3, 298 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="essay-dek">A good manual assumes you are competent and tired. Most software assumes the opposite.</span>
     </div>
-    <div class="essay-entry essay-unfinished">
+    <div class="essay-entry essay-unfinished" data-plate-src="assets/plate-unfinished.webp" tabindex="0">
       <span class="essay-title">The gutter, the radio, the roadmap</span>
-      <span class="essay-dek">Maintenance is a design discipline. My house is the case study I cannot close.</span>
+      <svg class="hand-rule" viewBox="0 0 300 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 60 2, 120 7, 180 4 S 280 3, 298 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="essay-dek">Maintenance is a design discipline. My house is the case study I cannot close.</span>
     </div>
+  </div>
+  <aside class="minority minority-ledger" aria-hidden="true">
+    <figure class="ledger-plate"><img id="ledgerPlateImg" src="assets/essay-attention.webp" alt=""></figure>
+  </aside>
+  <div class="chapter-inner chapter-inner-cont">
     <p class="prose ledger-note">The last two are unfinished; letter subscribers read them first.</p>
 
     <article class="object" data-id="planner" data-name="Paper Trail planner, annual" data-price="3200">
       <figure class="plate plate-object" data-plate="object-planner">
-        <img src="assets/object-planner.webp" alt="Paper Trail annual planner open to a weekly spread with room for what did not get done" onerror="this.remove()">
+        <img class="object-img" src="assets/object-planner-cutout.png" onerror="this.onerror=null;this.src='assets/object-planner.webp'" alt="Paper Trail annual planner open to a weekly spread with room for what did not get done">
         <span class="plate-word" aria-hidden="true">$32</span>
       </figure>
+      <p class="price-poster" aria-hidden="true">$32</p>
       <div class="object-copy">
         <h3>Paper Trail planner, annual</h3>
         <p>52 weekly spreads with room for what did not get done, and why. Undated, start any Monday you like. <span class="price">$32.00</span></p>
@@ -188,21 +211,25 @@
 <!-- ============ THE MARGINS · seam 40, cold ============ -->
 <section class="chapter chapter-cold" id="margins" data-chapter="margins" data-ink="cold" data-seam="40" style="--seam-target:40%" aria-labelledby="margins-h">
   <div class="seam-line" aria-hidden="true"></div>
-  <p class="band-word" aria-hidden="true">margins</p>
   <div class="chapter-inner">
-    <h2 class="chapter-line chapter-line-cold" id="margins-h">The margins</h2>
-    <p class="bench-intro">Small things built to answer a question.</p>
+    <h2 class="chapter-line chapter-line-cold" id="margins-h"><span class="the">the</span> <span class="noun">Margins</span></h2>
 
-    <div class="margin-note"><h3>Paper Trail</h3><p>A printable weekly planner that treats unfinished tasks as data, not failure. Version 3, still maintained, used by about 900 people I have never met.</p></div>
-    <div class="margin-note"><h3>Second Shelf</h3><p>A neighbourhood book-swap board with no accounts and a strict one-in, one-out rule, running since 2023. It runs on a corkboard API, which is to say, a corkboard.</p></div>
-    <div class="margin-note"><h3>Signal Garden</h3><p>Shortwave listening logs plotted as a garden: each station a plant, each fade a season. Beautiful, useless, mine, tended occasionally.</p></div>
-    <div class="margin-note"><h3>Inbox Zero Hour</h3><p>An experiment in answering all mail in one weekly hour. It failed in week five, instructively; the write-up is in the letter archive.</p></div>
+    <div class="margin-note note-large"><h3>Paper Trail</h3><p>A printable weekly planner that treats unfinished tasks as data, not failure. Version 3, still maintained, used by about 900 people I have never met.</p></div>
+    <div class="margin-note note-medium"><h3>Second Shelf</h3><p>A neighbourhood book-swap board with no accounts and a strict one-in, one-out rule, running since 2023. It runs on a corkboard API, which is to say, a corkboard.</p></div>
+    <div class="margin-note note-medium"><h3>Signal Garden</h3><p>Shortwave listening logs plotted as a garden: each station a plant, each fade a season. Beautiful, useless, mine, tended occasionally.</p></div>
+    <div class="margin-note note-small note-fail"><h3>Inbox Zero Hour</h3><p>An experiment in answering all mail in one weekly hour. It failed in week five, instructively; the write-up is in the letter archive.</p></div>
 
+  </div>
+  <aside class="minority minority-margins" aria-hidden="true">
+    <img class="cutout cutout-a" src="assets/cutout-corkboard.png" alt="" onerror="this.onerror=null;this.src='assets/object-zine.webp'">
+  </aside>
+  <div class="chapter-inner chapter-inner-cont">
     <article class="object" data-id="zine" data-name="Maintenance Notes zine, issue 2" data-price="1200">
       <figure class="plate plate-object" data-plate="object-zine">
-        <img src="assets/object-zine.webp" alt="Maintenance Notes zine issue 2, stapled and photocopied, beside a repaired radio" onerror="this.remove()">
+        <img class="object-img" src="assets/object-zine-cutout.png" onerror="this.onerror=null;this.src='assets/object-zine.webp'" alt="Maintenance Notes zine issue 2, stapled and photocopied, beside a repaired radio">
         <span class="plate-word" aria-hidden="true">$12</span>
       </figure>
+      <p class="price-poster" aria-hidden="true">$12</p>
       <div class="object-copy">
         <h3>Maintenance Notes zine, issue 2</h3>
         <p>32 pages on gutters, radios and software that expects to be repaired. Stapled, photocopied, posted with a stamp. <span class="price">$12.00</span></p>
@@ -216,7 +243,7 @@
 <section class="chapter chapter-deep" id="receipt" data-chapter="receipt" data-ink="deep" data-seam="50" style="--seam-target:50%" aria-labelledby="receipt-h">
   <div class="seam-line" aria-hidden="true"></div>
   <div class="chapter-inner">
-    <h2 class="chapter-line chapter-line-deep" id="receipt-h">The receipt</h2>
+    <h2 class="chapter-line chapter-line-deep" id="receipt-h"><span class="the">the</span> <span class="noun">Receipt</span></h2>
     <p class="prose prose-deep">Four objects sit among the work above, made in small runs, prices in Australian dollars. This is a demonstration shop: the cart works, checkout does not take money.</p>
 
     <aside class="receipt-slip" aria-labelledby="cart-h">
@@ -238,9 +265,8 @@
 <!-- ============ THE FIRST-SUNDAY LETTER · seam 72, warm ============ -->
 <section class="chapter chapter-warm" id="letter" data-chapter="letter" data-ink="warm" data-seam="72" style="--seam-target:72%" aria-labelledby="letter-h">
   <div class="seam-line" aria-hidden="true"></div>
-  <p class="band-word" aria-hidden="true">letter</p>
   <div class="chapter-inner">
-    <h2 class="chapter-line" id="letter-h">The first-Sunday letter</h2>
+    <h2 class="chapter-line" id="letter-h" aria-label="The first-Sunday letter"><span class="the">the</span> <span class="noun">Letter</span></h2>
     <form class="letter-form" id="newsletterForm" novalidate>
       <p class="letter-sentence">
         <label for="nlEmail">One essay, one repaired object, one thing worth your attention — first Sunday of the month, no exceptions for product launches. Send it to</label>
@@ -250,6 +276,11 @@
       <p class="field-error" id="nlError" role="alert"></p>
       <p class="form-msg" id="nlMsg" role="status"></p>
     </form>
+  </div>
+  <aside class="minority minority-letter" aria-hidden="true">
+    <img class="cutout cutout-a" src="assets/cutout-letters.png" alt="" onerror="this.onerror=null;this.src='assets/object-planner.webp'">
+  </aside>
+  <div class="chapter-inner chapter-inner-cont">
     <p class="prose">About 4,200 readers. Unsubscribe is one click and I read every reply, though answers can take a week. Front-end demo form — nothing is sent or stored on a server.</p>
   </div>
 </section>
@@ -260,11 +291,11 @@
   <h2 class="sr-only" id="closing-h">Contact</h2>
 
   <p class="email-line" data-seam-clip>
-    <span class="em em-warm" aria-hidden="true">hello@junehartley.example</span>
-    <button type="button" class="em em-cold copy-email" id="copyEmail" aria-label="Copy the email address hello@junehartley.example">hello@junehartley.example</button>
+    <span class="em em-warm" aria-hidden="true"><span class="em-part" data-fit="em-1">hello@</span><span class="em-part" data-fit="em-2">junehartley.example</span></span>
+    <button type="button" class="em em-cold copy-email" id="copyEmail" aria-label="Copy the email address hello@junehartley.example"><span class="em-part" data-fit="em-1">hello@</span><span class="em-part" data-fit="em-2">junehartley.example</span></button>
   </p>
-  <p class="copy-state" id="copyState" aria-live="polite"></p>
-  <button type="button" class="seam-handle seam-handle-closing" data-seam-handle role="slider" aria-label="Move the seam across the email address" aria-valuemin="32" aria-valuemax="68" aria-valuenow="50" aria-orientation="horizontal"><span aria-hidden="true">&#8596;</span></button>
+  <p class="copy-state" id="copyState" aria-live="polite"></p><p class="copy-hint" aria-hidden="true">copy</p>
+  <button type="button" class="seam-handle seam-handle-closing" data-seam-handle role="slider" aria-label="Move the seam across the email address" aria-valuemin="32" aria-valuemax="68" aria-valuenow="50" aria-orientation="horizontal"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5 3 12l5 7M16 5l5 7-5 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
 
   <div class="chapter-inner closing-inner">
     <p class="prose prose-deep">Advisory work, speaking, or a correction to something I wrote — corrections get answered first. Fictional person, fictional inbox; the copy button is real.</p>
@@ -285,8 +316,12 @@
     </form>
   </div>
 
+  <p class="reprise" data-seam-clip aria-hidden="true">
+    <span class="wm wm-warm"><span class="wm-line" data-fit="rp-june">June</span><span class="wm-line" data-fit="rp-hartley">Hartley</span></span>
+    <span class="wm wm-cold"><span class="wm-line" data-fit="rp-june">June</span><span class="wm-line" data-fit="rp-hartley">Hartley</span></span>
+  </p>
   <footer class="colophon">
-    <p>June Hartley is a fictional person, printed for a design lab in two inks — Archivo for the systems, Newsreader for the stories. Forms and checkout are demonstrations.</p>
+    <p>June Hartley is a fictional person, printed for a design lab in two inks — Archivo for the systems, Fraunces for the stories. Forms and checkout are demonstrations.</p>
     <p><a href="#top">Back to the top of the sheet</a></p>
   </footer>
 </section>
